@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PetroSafe Mendoza</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2fb;--sur:#fff;--sur2:#f4f7fd;
+  --brd:#dde3f0;--brd2:#c5d0e8;
+  --tx:#0f1e3c;--tx2:#3a4f7a;--tx3:#7a8fb5;
+  --blue:#1848c8;--bdk:#0a1f5c;--blt:#e5ecfd;
+  --blue2:#0ea5e9;--blue3:#38bdf8;
+  --green:#059669;--glt:#d1fae5;
+  --red:#e11d48;--rlt:#ffe4e6;
+  --amber:#d97706;--alt:#fef3c7;
+  --r:14px;
+  --grad:linear-gradient(135deg,#1848c8,#0ea5e9);
+  --grad2:linear-gradient(135deg,#0ea5e9,#38bdf8);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;min-height:100vh}
+/* Decorative gradient blobs in background */
+.shell::before{content:"";position:fixed;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(14,165,233,.08) 0%,transparent 70%);pointer-events:none;z-index:0}
+.shell::after{content:"";position:fixed;bottom:-200px;left:100px;width:500px;height:500px;background:radial-gradient(circle,rgba(24,72,200,.06) 0%,transparent 70%);pointer-events:none;z-index:0}
+.main{position:relative;z-index:1}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+
+/* SIDEBAR */
+.sb{background:linear-gradient(180deg,#0a1f5c 0%,#0f2d7a 60%,#0e3a94 100%);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:none}
+.sb::-webkit-scrollbar{display:none}
+.sb-brand{padding:1rem 1.125rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo{background:#fff;border-radius:7px;padding:.5rem .625rem;margin-bottom:.5rem}
+.sb-logo img{width:100%;display:block}
+.sb-tag{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.02em}
+.nav{padding:.625rem 0;flex:1}
+.nav-sec{font-size:9px;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.12em;padding:.5rem 1.125rem .15rem;margin-top:.2rem}
+.nav-item{display:flex;align-items:center;gap:.5rem;padding:.4rem 1.125rem;font-size:12.5px;color:rgba(255,255,255,.45);cursor:pointer;border-left:2px solid transparent;transition:all .1s;user-select:none;position:relative}
+.nav-item:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.04)}
+.nav-item.active{color:#fff;border-left-color:#38bdf8;background:linear-gradient(90deg,rgba(14,165,233,.2),rgba(14,165,233,.05));font-weight:600}
+.nav-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;opacity:.5}
+.nav-item.active .nav-dot{opacity:1;background:#38bdf8}
+.nav-check{margin-left:auto;font-size:13px;opacity:.8}
+
+/* MAIN */
+.main{display:flex;flex-direction:column;min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--sur);border-bottom:1px solid var(--brd);padding:.625rem 1.375rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(24,72,200,.08)}
+.topbar-left{display:flex;flex-direction:column;flex:1;min-width:0}
+.page-title{font-family:"DM Serif Display",serif;font-size:18px;color:var(--tx);line-height:1.1}
+.page-sub{font-size:11px;color:var(--tx3);margin-top:1px}
+.topbar-right{display:flex;gap:.375rem;align-items:center;flex-wrap:wrap}
+
+/* PERIOD SELECTOR */
+.period-sel{display:flex;align-items:center;gap:.375rem;background:var(--grad);border:none;border-radius:8px;padding:5px 12px;box-shadow:0 3px 10px rgba(24,72,200,.25)}
+.period-sel select{background:transparent;border:none;color:#fff;font-size:12px;font-weight:600;font-family:"DM Sans",sans-serif;outline:none;cursor:pointer}
+.period-sel select option{background:#1848c8;color:#fff}
+
+/* PROGRESS BAR */
+.progress-bar{background:linear-gradient(90deg,rgba(24,72,200,.04),rgba(14,165,233,.04));border-bottom:1px solid var(--brd);padding:.5rem 1.375rem;display:flex;align-items:center;gap:.75rem}
+.prog-label{font-size:11px;color:var(--tx3);white-space:nowrap}
+.prog-modules{display:flex;gap:.375rem;flex-wrap:wrap;flex:1}
+.prog-mod{display:inline-flex;align-items:center;gap:.25rem;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid var(--brd2);background:var(--sur2);color:var(--tx3);cursor:pointer;transition:all .1s;white-space:nowrap}
+.prog-mod:hover{border-color:var(--blue);color:var(--blue)}
+.prog-mod.done{background:linear-gradient(90deg,rgba(5,150,105,.15),rgba(14,165,233,.1));border-color:var(--green);color:var(--green);font-weight:600}
+.prog-mod.locked{background:var(--rlt);border-color:var(--red);color:var(--red);cursor:default}
+
+/* CONTENT */
+.content{padding:1.25rem;flex:1}
+.view{display:none}.view.active{display:block}
+
+/* BUTTONS */
+.btn{padding:6px 12px;border-radius:8px;border:1px solid var(--brd2);background:var(--sur);color:var(--tx2);font-size:12px;cursor:pointer;font-family:"DM Sans",sans-serif;font-weight:400;transition:all .1s;white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem}
+.btn:hover{background:var(--sur2);color:var(--tx)}
+.btn-blue{background:var(--grad);color:#fff;border:none;font-weight:500;box-shadow:0 3px 10px rgba(24,72,200,.3)}.btn-blue:hover{opacity:.9;color:#fff}
+.btn-green{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:500}
+.btn-teal{background:#166534;color:#fff;border-color:#166534;font-weight:500}
+.btn-indigo{background:#1e40af;color:#fff;border-color:#1e40af;font-weight:500}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red);font-weight:500}
+.btn-amber{background:var(--alt);color:var(--amber);border-color:var(--amber);font-weight:500}
+.btn-violet{background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:500}
+.btn-sm{padding:4px 9px;font-size:11px}
+.btn-danger{color:var(--red);border-color:var(--rlt)}.btn-danger:hover{background:var(--rlt)}
+
+/* FORMS */
+select,input[type=text],input[type=number],input[type=date],textarea{background:var(--sur2);border:1px solid var(--brd);border-radius:8px;color:var(--tx);font-family:"DM Sans",sans-serif;font-size:13px;padding:8px 10px;outline:none;transition:border .1s;width:100%}
+select:focus,input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,95,200,.1)}
+textarea{resize:vertical;min-height:72px}
+.flbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;font-weight:500;display:block;margin-bottom:.3rem}
+
+/* CARDS */
+.card{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r);padding:1.25rem;margin-bottom:.875rem;box-shadow:0 2px 12px rgba(24,72,200,.06)}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem;padding-bottom:.625rem;border-bottom:1px solid var(--brd)}
+.card-title{font-size:11px;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.badge{font-size:11px;padding:2px 9px;border-radius:20px;background:var(--blt);color:var(--blue);font-weight:500}
+.badge-amber{background:var(--alt);color:var(--amber)}
+.badge-red{background:var(--rlt);color:var(--red)}
+.badge-green{background:var(--glt);color:var(--green)}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;margin-bottom:.875rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.875rem;margin-bottom:.875rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.625rem;margin-bottom:.75rem}
+.f-full{grid-column:1/-1}
+.save-row{display:flex;gap:.5rem;margin-top:.25rem;align-items:center}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin-bottom:1.25rem}
+.kpi{background:var(--sur);border:1px solid var(--brd);border-radius:var(--r);padding:1rem 1.125rem;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);border-radius:var(--r) var(--r) 0 0}
+.kpi{box-shadow:0 2px 8px rgba(24,72,200,.07)}
+.kpi-sec{font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--brd);grid-column:1/-1}
+.kpi-lbl{font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-val{font-family:"DM Serif Display",serif;font-size:30px;line-height:1;color:var(--tx)}
+.kpi-note{font-size:11px;color:var(--tx3);margin-top:.25rem}
+.kpi-h{flex:0 0 120px;background:var(--sur);border:1px solid var(--brd);border-radius:10px;padding:.75rem .875rem;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(24,72,200,.07)}
+.kpi-h::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:10px 10px 0 0}
+.kpi-h .kpi-lbl{font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:.375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.kpi-h .kpi-val{font-family:"DM Serif Display",serif;font-size:28px;line-height:1}
+.kpi-h.green::before{background:linear-gradient(90deg,#059669,#34d399)}.kpi-h.green .kpi-val{color:var(--green)}
+.kpi-h.red::before{background:linear-gradient(90deg,#e11d48,#fb7185)}.kpi-h.red .kpi-val{color:var(--red)}
+.kpi-h.amber::before{background:linear-gradient(90deg,#d97706,#fbbf24)}.kpi-h.amber .kpi-val{color:var(--amber)}
+.kpi-h.blue::before{background:var(--grad)}.kpi-h.blue .kpi-val{color:var(--blue)}
+.kpi-h.neutral::before{background:linear-gradient(90deg,var(--blue2),var(--blue3))}.kpi-h.neutral .kpi-val{color:var(--tx2)}
+.kpi.green::before{background:linear-gradient(90deg,#059669,#34d399)}.kpi.green .kpi-val{color:var(--green)}
+.kpi.red::before{background:linear-gradient(90deg,#e11d48,#fb7185)}.kpi.red .kpi-val{color:var(--red)}
+.kpi.amber::before{background:linear-gradient(90deg,#d97706,#fbbf24)}.kpi.amber .kpi-val{color:var(--amber)}
+.kpi.blue::before{background:var(--grad)}.kpi.blue .kpi-val{color:var(--blue)}
+.kpi.neutral::before{background:linear-gradient(90deg,var(--blue2),var(--blue3))}.kpi.neutral .kpi-val{color:var(--tx2)}
+
+/* TABLES */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:8px 11px;font-size:10px;font-weight:600;color:var(--blue);border-bottom:2px solid var(--brd);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;background:linear-gradient(90deg,rgba(24,72,200,.04),transparent)}
+td{padding:9px 11px;border-bottom:1px solid var(--brd);color:var(--tx2)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--sur2)}
+.td-num{text-align:right;font-variant-numeric:tabular-nums}
+.td-bold{font-weight:500;color:var(--tx)}
+.empty-row{text-align:center;padding:2rem;color:var(--tx3);font-size:13px}
+
+/* PILLS */
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.pill-ok{background:linear-gradient(90deg,rgba(5,150,105,.15),rgba(14,165,233,.1));color:var(--green);border:1px solid rgba(5,150,105,.3)}
+.pill-warn{background:var(--alt);color:var(--amber)}
+.pill-bad{background:var(--rlt);color:var(--red)}
+
+/* CHARTS */
+.ch{position:relative;width:100%}
+
+/* TRIM GRID */
+.trim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--brd);border-radius:var(--r);overflow:hidden;border:1px solid var(--brd);margin-bottom:.875rem}
+.trim-cell{background:var(--sur);padding:.75rem;text-align:center}
+.trim-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem}
+.trim-bar-bg{height:3px;background:var(--brd);border-radius:2px;margin-top:.375rem}
+.trim-bar-fill{height:3px;border-radius:2px}
+
+/* CONDUCTAS */
+.cond-check{display:flex;align-items:center;gap:.45rem;padding:4px 7px;border-radius:6px;background:var(--sur2);cursor:pointer;font-size:12px;color:var(--tx2)}
+.cond-check input{width:14px;height:14px;accent-color:var(--red);cursor:pointer;flex-shrink:0}
+
+/* LOCK BANNER */
+.lock-banner{display:none;background:linear-gradient(90deg,rgba(225,29,72,.08),rgba(225,29,72,.04));border:1px solid rgba(225,29,72,.3);border-radius:8px;padding:.5rem .875rem;margin-bottom:.75rem;font-size:13px;font-weight:500;color:var(--red);align-items:center;gap:.5rem}
+.lock-banner.on{display:flex}
+.locked .save-row{display:none!important}
+.locked .btn-danger{display:none!important}
+.locked select,.locked input,.locked textarea{pointer-events:none;opacity:.55}
+
+/* COMPLETE BANNER */
+.complete-banner{background:var(--glt);border:1px solid var(--green);border-radius:8px;padding:.625rem 1rem;margin-bottom:.875rem;font-size:13px;font-weight:500;color:var(--green);display:flex;align-items:center;gap:.5rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.375rem;right:1.375rem;background:var(--blue);color:#fff;padding:.5rem 1.125rem;border-radius:8px;font-size:13px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9999}
+.toast.show{opacity:1}
+
+/* MODULE COMPLETE BUTTON */
+.mod-complete-row{display:flex;align-items:center;justify-content:space-between;margin-top:1.25rem;padding-top:.875rem;border-top:1px solid var(--brd)}
+.mod-complete-row .status-txt{font-size:12px;color:var(--tx3)}
+.mod-complete-row .status-txt.done{color:var(--green);font-weight:500}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-brand">
+    <div class="sb-logo"><img id="logo-img" alt="Petrocuyo" src="" id="logo-img" style="width:100%;max-width:148px;display:block"></div>
+    <div class="sb-tag">PetroSafe Mendoza</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-sec">Resumen</div>
+    <div class="nav-item active" data-view="resumen"><span class="nav-dot"></span>Resumen ejecutivo</div>
+    <div class="nav-sec">Carga mensual</div>
+    <div class="nav-item" data-view="accidentologia"><span class="nav-dot"></span>Accidentología<span class="nav-check" id="nc-acc"></span></div>
+    <div class="nav-item" data-view="sol"><span class="nav-dot"></span>Auditorías SOL<span class="nav-check" id="nc-sol"></span></div>
+    <div class="nav-item" data-view="energia"><span class="nav-dot"></span>Energías peligrosas<span class="nav-check" id="nc-en"></span></div>
+    <div class="nav-item" data-view="capacitacion"><span class="nav-dot"></span>Capacitación<span class="nav-check" id="nc-cap"></span></div>
+    <div class="nav-item" data-view="observaciones"><span class="nav-dot"></span>Obs. conductuales<span class="nav-check" id="nc-obs"></span></div>
+    <div class="nav-item" data-view="sugerencias"><span class="nav-dot"></span>Sugerencias<span class="nav-check" id="nc-sug"></span></div>
+    <div class="nav-item" data-view="prp"><span class="nav-dot"></span>Riesgos PRP<span class="nav-check" id="nc-prp"></span></div>
+    <div class="nav-sec">Histórico</div>
+    <div class="nav-item" data-view="historico"><span class="nav-dot"></span>Histórico 10 años</div>
+    <div class="nav-sec">Administración</div>
+    <div class="nav-item" data-view="cierre"><span class="nav-dot"></span>Cierre de período</div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="page-title" id="page-title">Resumen ejecutivo</div>
+    <div class="page-sub" id="page-sub">Acumulados históricos</div>
+  </div>
+  <div class="topbar-right">
+    <div class="period-sel">
+      <span style="font-size:11px;color:var(--blue);font-weight:500">📅</span>
+      <select id="sel-mes" onchange="onPeriodChange()" style="min-width:90px"></select>
+      <select id="sel-anio" onchange="onPeriodChange()" style="min-width:60px"></select>
+    </div>
+    <button class="btn btn-green" onclick="doExportJSON()">↓ Backup</button>
+    <label class="btn btn-indigo" style="cursor:pointer">↑ Importar<input type="file" accept=".json" id="inp-import" onchange="doImportJSON(event)" style="display:none"></label>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progress-bar">
+  <span class="prog-label">Período activo:</span>
+  <div class="prog-modules" id="prog-modules"></div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ══ RESUMEN ══ -->
+<div id="view-resumen" class="view active">
+
+  <!-- 1. ACCIDENTOLOGÍA -->
+  <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.625rem;display:flex;align-items:center;gap:.5rem"><span style="width:3px;height:14px;background:var(--grad);border-radius:2px;display:inline-block"></span>1 — Accidentología</div>
+  <div id="kpi-res-acc" style="display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.25rem;margin-bottom:1rem;scrollbar-width:thin"></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Tipos de accidente</span></div><div id="tipos-acc-grid-res"></div></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Tipos de incidente</span></div><div id="tipos-inc-grid-res"></div></div>
+  <div class="g2">
+    <div class="card"><div class="card-hd"><span class="card-title">Accidentes por mes — propio y contratista</span></div><div class="ch" style="height:210px"><canvas id="c-res-acc-prop"></canvas></div></div>
+    <div class="card"><div class="card-hd"><span class="card-title">Incidentes por mes — propio y contratista</span></div><div class="ch" style="height:210px"><canvas id="c-res-inc-prop"></canvas></div></div>
+  </div>
+  <div class="card"><div class="card-hd"><span class="card-title">Historial de eventos — acumulado</span><span class="badge" id="badge-total-eventos">0 eventos</span></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Clasif.</th><th>Tipo</th><th>Personal</th><th>Área</th><th>Días perd.</th><th>Descripción</th><th></th></tr></thead><tbody id="tb-res-eventos"></tbody></table></div></div>
+
+  <!-- SOL HEATMAP -->
+  <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.625rem;display:flex;align-items:center;gap:.5rem"><span style="width:3px;height:14px;background:var(--blue);border-radius:2px;display:inline-block"></span>Auditorías SOL</div>
+  <div class="g2">
+    <div class="card"><div class="card-hd"><span class="card-title">Propio × trimestres</span><span class="badge">Propio</span></div><div id="heatmap-sol-p"></div></div>
+    <div class="card"><div class="card-hd"><span class="card-title">Contratistas × trimestres</span><span class="badge badge-amber">Contratista</span></div><div id="heatmap-sol-c"></div></div>
+  </div>
+  <!-- 2. OBSERVACIONES -->
+  <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.625rem;margin-top:.5rem;display:flex;align-items:center;gap:.5rem"><span style="width:3px;height:14px;background:var(--grad);border-radius:2px;display:inline-block"></span>3 — Observaciones de seguridad</div>
+  <div class="kpi-grid" id="kpi-res-obs"></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Conductas inseguras acumuladas</span></div><div class="ch" style="height:260px"><canvas id="c-res-conductas"></canvas></div></div>
+
+  <!-- 3. PRP -->
+  <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.625rem;margin-top:.5rem;display:flex;align-items:center;gap:.5rem"><span style="width:3px;height:14px;background:var(--blue);border-radius:2px;display:inline-block"></span>4 — Riesgos PRP</div>
+  <div class="kpi-grid" id="kpi-res-prp"></div>
+  <div class="card" style="max-width:360px"><div class="card-hd"><span class="card-title">Área clasificada vs general — acumulado</span></div><div class="ch" style="height:220px"><canvas id="c-res-prp-area"></canvas></div></div>
+
+  <!-- 4. CAPACITACIÓN -->
+  <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.625rem;margin-top:.5rem;display:flex;align-items:center;gap:.5rem"><span style="width:3px;height:14px;background:var(--grad);border-radius:2px;display:inline-block"></span>5 — Capacitación</div>
+  <div class="kpi-grid" id="kpi-res-cap"></div>
+
+
+  <!-- 5. ENERGÍAS PELIGROSAS -->
+  <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.625rem;margin-top:.5rem;display:flex;align-items:center;gap:.5rem"><span style="width:3px;height:14px;background:var(--grad);border-radius:2px;display:inline-block"></span>6 — Energías peligrosas</div>
+  <div class="g2">
+    <div class="card"><div class="card-hd"><span class="card-title">Por sector ejecutante — acumulado</span></div><div class="ch" style="height:280px"><canvas id="c-res-en-sector"></canvas></div></div>
+    <div class="card"><div class="card-hd"><span class="card-title">Por área donde se realizó — acumulado</span></div><div class="ch" style="height:280px"><canvas id="c-res-en-area"></canvas></div></div>
+  </div>
+
+  <!-- 6. SUGERENCIAS -->
+  <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.625rem;margin-top:.5rem;display:flex;align-items:center;gap:.5rem"><span style="width:3px;height:14px;background:var(--grad);border-radius:2px;display:inline-block"></span>7 — Sugerencias de seguridad</div>
+  <div class="kpi-grid" id="kpi-res-sug"></div>
+  <div class="card" style="max-width:380px"><div class="card-hd"><span class="card-title">Distribución acumulada</span></div><div style="display:flex;gap:1.5rem;align-items:center"><div style="width:180px;height:180px;flex-shrink:0"><canvas id="c-res-sug-pie"></canvas></div><div id="res-sug-legend" style="flex:1"></div></div></div>
+</div>
+
+<!-- ══ ACCIDENTOLOGÍA ══ -->
+<div id="view-accidentologia" class="view">
+  <div class="card" style="margin-bottom:.75rem"><div class="card-hd"><span class="card-title">Tipos de accidente</span></div><div id="tipos-acc-grid"></div></div>
+  <div class="card" style="margin-bottom:.75rem"><div class="card-hd"><span class="card-title">Incidentes e in itínere</span></div><div id="tipos-inc-grid"></div></div>
+  <div class="kpi-grid" id="kpi-acc"></div>
+
+  <div id="lb-horas" class="lock-banner">🔒 Período cerrado — desbloquear en Cierre de período</div>
+  <div class="card" id="card-horas">
+    <div class="card-hd"><span class="card-title">Horas trabajadas del período</span><span class="badge">Base para IF / IG</span></div>
+    <div class="fgrid">
+      <div><label class="flbl">Horas propio</label><input type="number" id="cm-hs-p" value="0" min="0"></div>
+      <div><label class="flbl">Horas contratista</label><input type="number" id="cm-hs-c" value="0" min="0"></div>
+    </div>
+    <div class="save-row"><button class="btn btn-blue" onclick="saveCarga()">Guardar horas</button></div>
+  </div>
+
+  <div id="lb-acc" class="lock-banner">🔒 Período cerrado</div>
+  <div class="card" id="card-acc">
+    <div class="card-hd"><span class="card-title">Registrar evento</span></div>
+    <div class="fgrid">
+      <div><label class="flbl">Fecha</label><input type="date" id="a-fecha"></div>
+      <div><label class="flbl">Clasificación</label>
+        <select id="a-clasif" onchange="updateTipoOpts()">
+          <option value="Accidente">Accidente</option>
+          <option value="Incidente">Incidente</option>
+        </select>
+      </div>
+      <div><label class="flbl">Tipo</label>
+        <select id="a-tipo">
+          <option>Leve</option><option>Moderado</option><option>Grave</option>
+        </select>
+      </div>
+      <div><label class="flbl">Personal</label><select id="a-pers"><option>Propio</option><option>Contratista</option></select></div>
+      <div><label class="flbl">Días perdidos</label><input type="number" id="a-dp" value="0" min="0"></div>
+      <div><label class="flbl">Área</label><input type="text" id="a-area" placeholder="Ej: Planta Norte"></div>
+      <div class="f-full"><label class="flbl">Descripción</label><textarea id="a-desc" rows="2"></textarea></div>
+      <div class="f-full"><label class="flbl">Adjuntar informe (PDF)</label>
+        <div style="display:flex;align-items:center;gap:.5rem">
+          <label class="btn btn-sm" style="cursor:pointer;background:var(--sur2)">📎 Seleccionar PDF<input type="file" id="a-pdf" accept=".pdf,.doc,.docx,.jpg,.png" style="display:none" onchange="onAdjunto(this)"></label>
+          <span id="a-pdf-name" style="font-size:12px;color:var(--tx3)">Sin archivo</span>
+          <button class="btn btn-sm btn-danger" id="a-pdf-clear" onclick="clearAdjunto()" style="display:none">×</button>
+        </div>
+      </div>
+    </div>
+    <div class="save-row"><button class="btn btn-blue" onclick="saveAcc()">Guardar evento</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><span class="card-title">IF / IG — Solo Serio a Catastrófico</span></div>
+    <div id="ifig-wrap"></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-hd"><span class="card-title">Evolución IF</span></div><div class="ch" style="height:220px"><canvas id="c-if"></canvas></div></div>
+    <div class="card"><div class="card-hd"><span class="card-title">Evolución IG</span></div><div class="ch" style="height:220px"><canvas id="c-ig"></canvas></div></div>
+  </div>
+  <div class="card"><div class="card-hd"><span class="card-title">Horas mensuales</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Mes</th><th>Hs. Propio</th><th>Hs. Contratista</th><th>Total</th><th></th></tr></thead><tbody id="tb-carga"></tbody></table></div></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Historial de eventos</span></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Clasif.</th><th>Tipo</th><th>Personal</th><th>Área</th><th>Días perd.</th><th>Descripción</th><th></th></tr></thead><tbody id="tb-acc"></tbody></table></div></div>
+  <div class="mod-complete-row">
+    <span class="status-txt" id="st-acc">Completá horas y eventos del período</span>
+    <button class="btn btn-green" onclick="markDone('acc')">✓ Marcar accidentología como completa</button>
+  </div>
+</div>
+
+<!-- ══ SOL ══ -->
+<div id="view-sol" class="view">
+  <div class="trim-grid" id="trim-grid"></div>
+  <div class="g2">
+    <div>
+      <div id="lb-sol-p" class="lock-banner">🔒 Período cerrado</div>
+      <div class="card" id="card-sol-p">
+        <div class="card-hd"><span class="card-title">Personal propio</span><span class="badge">Propio</span></div>
+        <div class="fgrid">
+          <div><label class="flbl">Año</label><select id="sol-anio-p"></select></div>
+          <div><label class="flbl">Trimestre</label><select id="sol-trim-p"><option value="T1">T1 Ene/Mar</option><option value="T2">T2 Abr/Jun</option><option value="T3">T3 Jul/Sep</option><option value="T4">T4 Oct/Dic</option></select></div>
+          <div><label class="flbl">Sector</label>
+            <select id="sol-sector-p">
+              <option>Almacenes</option>
+              <option>Despacho</option>
+              <option>Laboratorio</option>
+              <option>Mant Mecánico</option>
+              <option>Mant Eléctrico e Instrumentos</option>
+              <option>Bagging</option>
+              <option>U500</option>
+              <option>Extrusión</option>
+              <option>Polímeros</option>
+              <option>Catálisis</option>
+              <option>Servicios</option>
+              <option>Descargadero</option>
+              <option>Transporte Personal</option>
+              <option>Administración</option>
+            </select>
+          </div>
+          <div><label class="flbl">% Cumplimiento</label><input type="number" id="sol-pct-p" min="0" max="100" placeholder="85"></div>
+        </div>
+        <div class="save-row"><button class="btn btn-blue" onclick="saveSOL('p')">Guardar</button></div>
+      </div>
+    </div>
+    <div>
+      <div id="lb-sol-c" class="lock-banner">🔒 Período cerrado</div>
+      <div class="card" id="card-sol-c">
+        <div class="card-hd"><span class="card-title">Contratistas</span><span class="badge badge-amber">Contratista</span></div>
+        <div class="fgrid">
+          <div><label class="flbl">Año</label><select id="sol-anio-c"></select></div>
+          <div><label class="flbl">Trimestre</label><select id="sol-trim-c"><option value="T1">T1 Ene/Mar</option><option value="T2">T2 Abr/Jun</option><option value="T3">T3 Jul/Sep</option><option value="T4">T4 Oct/Dic</option></select></div>
+          <div><label class="flbl">Sector / Empresa</label><input type="text" id="sol-sector-c" placeholder="Nombre del sector o empresa"></div>
+          <div><label class="flbl">% Cumplimiento</label><input type="number" id="sol-pct-c" min="0" max="100" placeholder="85"></div>
+        </div>
+        <div class="save-row"><button class="btn btn-blue" onclick="saveSOL('c')">Guardar</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card"><div class="card-hd"><span class="card-title">Evolución propio — % por sector y trimestre</span></div><div class="ch" style="height:280px"><canvas id="c-sol-p"></canvas></div></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Evolución contratistas — % por trimestre</span></div><div class="ch" style="height:220px"><canvas id="c-sol-c"></canvas></div></div>
+    <div class="card">
+      <div class="card-hd"><span class="card-title">% cumplimiento por sector productivo — propio</span></div>
+      <div id="sem-sol-sectores" style="display:grid;grid-template-columns:1fr 1fr;gap:.375rem"></div>
+    </div>
+    <div class="g2">
+    <div class="card"><div class="card-hd"><span class="card-title">Historial propio</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Trim.</th><th>Sector</th><th>%</th><th></th></tr></thead><tbody id="tb-sol-p"></tbody></table></div></div>
+    <div class="card"><div class="card-hd"><span class="card-title">Historial contratistas</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Trim.</th><th>Sector</th><th>%</th><th></th></tr></thead><tbody id="tb-sol-c"></tbody></table></div></div>
+  </div>
+  <div class="mod-complete-row">
+    <span class="status-txt" id="st-sol">Cargá los resultados SOL del período</span>
+    <button class="btn btn-green" onclick="markDone('sol')">✓ Marcar SOL como completo</button>
+  </div>
+</div>
+
+<!-- ══ ENERGÍAS ══ -->
+<div id="view-energia" class="view">
+  <div class="kpi-grid" id="kpi-en"></div>
+  <div id="lb-en" class="lock-banner">🔒 Período cerrado</div>
+  <div class="card" id="card-en">
+    <div class="card-hd"><span class="card-title">Registrar trabajo</span></div>
+    <div class="fgrid">
+      <div><label class="flbl">Fecha</label><input type="date" id="en-fecha"></div>
+      <div><label class="flbl">Área</label><input type="text" id="en-area" placeholder="Ej: Sala de máquinas"></div>
+      <div><label class="flbl">Sector ejecutante</label>
+        <select id="en-sector">
+          <option>Operaciones</option><option>Mant Mecánico</option><option>Mant Eléctrico</option>
+          <option>Mant Instrumentos</option><option>Proyectos</option><option>Contratista</option>
+          <option>Laboratorio</option><option>Despacho</option>
+        </select>
+      </div>
+      <div class="f-full"><label class="flbl">Descripción de la tarea</label><input type="text" id="en-desc" placeholder="Ej: Cambio de bomba centrífuga"></div>
+    </div>
+    <div class="save-row"><button class="btn btn-blue" onclick="saveEn()">Registrar</button></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-hd"><span class="card-title">Por sector ejecutante — período activo</span></div><div class="ch" style="height:250px"><canvas id="c-en-sector"></canvas></div></div>
+    <div class="card"><div class="card-hd"><span class="card-title">Por mes — año en curso</span></div><div class="ch" style="height:250px"><canvas id="c-en-mes"></canvas></div></div>
+  </div>
+  <div class="card"><div class="card-hd"><span class="card-title">Registro</span></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Área</th><th>Sector</th><th>Descripción</th><th></th></tr></thead><tbody id="tb-en"></tbody></table></div></div>
+  <div class="mod-complete-row">
+    <span class="status-txt" id="st-en">Registrá los trabajos con energías peligrosas</span>
+    <button class="btn btn-green" onclick="markDone('en')">✓ Marcar energías como completo</button>
+  </div>
+</div>
+
+<!-- ══ CAPACITACIÓN ══ -->
+<div id="view-capacitacion" class="view">
+  <div class="kpi-grid" id="kpi-cap"></div>
+  <div id="lb-cap" class="lock-banner">🔒 Período cerrado</div>
+  <div class="card" id="card-cap">
+    <div class="card-hd"><span class="card-title">Registrar capacitación</span></div>
+    <div class="fgrid">
+      <div><label class="flbl">Fecha</label><input type="date" id="cp-fecha"></div>
+      <div><label class="flbl">Tipo</label><select id="cp-tipo"><option>Seguridad Industrial</option><option>Brigada</option><option>Inducción</option></select></div>
+      <div><label class="flbl">Sector</label>
+        <select id="cp-sector">
+          <option>Turno A</option><option>Turno B</option><option>Turno C</option><option>Turno D</option>
+          <option>Laboratorio</option><option>Mant Mecánico</option><option>Mant Eléctrico e Instrumentos</option>
+          <option>Almacén</option><option>Despacho</option>
+        </select>
+      </div>
+      <div><label class="flbl">Tema</label><input type="text" id="cp-tema"></div>
+      <div><label class="flbl">Horas</label><input type="number" id="cp-hs" value="0" step="0.5" min="0"></div>
+      <div><label class="flbl">Participantes</label><input type="number" id="cp-part" value="0" min="0"></div>
+    </div>
+    <div class="save-row"><button class="btn btn-blue" onclick="saveCap()">Guardar</button></div>
+  </div>
+  <div class="card"><div class="card-hd"><span class="card-title">Horas por mes</span></div><div class="ch" style="height:210px"><canvas id="c-cap"></canvas></div></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Historial</span></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Sector</th><th>Tema</th><th>Hs</th><th>Part.</th><th></th></tr></thead><tbody id="tb-cap"></tbody></table></div></div>
+  <div class="mod-complete-row">
+    <span class="status-txt" id="st-cap">Registrá las capacitaciones del período</span>
+    <button class="btn btn-green" onclick="markDone('cap')">✓ Marcar capacitación como completa</button>
+  </div>
+</div>
+
+<!-- ══ OBSERVACIONES ══ -->
+<div id="view-observaciones" class="view">
+  <div class="kpi-grid" id="kpi-obs"></div>
+  <div class="g2">
+    <div>
+      <div id="lb-obs-p" class="lock-banner">🔒 Período cerrado</div>
+      <div class="card" id="card-obs-p">
+        <div class="card-hd"><span class="card-title">Personal propio</span><span class="badge">Propio</span></div>
+        <div class="fgrid">
+          <div><label class="flbl">Sector</label>
+            <select id="ob-sector-p">
+              <option>Turno A</option><option>Turno B</option><option>Turno C</option><option>Turno D</option>
+              <option>Mant. Mecánico</option><option>Mant. Eléctrico</option><option>Mant. Instrumentos</option>
+              <option>Laboratorio</option><option>Almacén</option><option>Despacho</option><option>Administración</option>
+            </select>
+          </div>
+          <div><label class="flbl">Fecha</label><input type="date" id="ob-fecha-p"></div>
+          <div><label class="flbl">Observador</label><input type="text" id="ob-observador-p" placeholder="Nombre"></div>
+          <div class="f-full"><label class="flbl">Tarea observada</label><input type="text" id="ob-tarea-p" placeholder="Descripción"></div>
+          <div><label class="flbl">Obs. seguras</label><input type="number" id="ob-seg-p" value="0" min="0"></div>
+          <div><label class="flbl">Obs. inseguras</label><input type="number" id="ob-inseg-p" value="0" min="0"></div>
+        </div>
+        <div style="margin-top:.625rem"><label class="flbl" style="margin-bottom:.375rem">Conductas inseguras observadas</label>
+          <div id="cb-p" style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem;max-height:180px;overflow-y:auto"></div>
+        </div>
+        <div class="save-row" style="margin-top:.75rem"><button class="btn btn-blue" onclick="saveObs('p')">Guardar</button></div>
+      </div>
+    </div>
+    <div>
+      <div id="lb-obs-c" class="lock-banner">🔒 Período cerrado</div>
+      <div class="card" id="card-obs-c">
+        <div class="card-hd"><span class="card-title">Contratistas</span><span class="badge badge-amber">Contratista</span></div>
+        <div class="fgrid">
+          <div><label class="flbl">Empresa</label><input type="text" id="ob-empresa-c" placeholder="Ej: Servicios SA"></div>
+          <div><label class="flbl">Fecha</label><input type="date" id="ob-fecha-c"></div>
+          <div><label class="flbl">Observador</label><input type="text" id="ob-observador-c" placeholder="Nombre"></div>
+          <div class="f-full"><label class="flbl">Tarea observada</label><input type="text" id="ob-tarea-c" placeholder="Descripción"></div>
+          <div><label class="flbl">Obs. seguras</label><input type="number" id="ob-seg-c" value="0" min="0"></div>
+          <div><label class="flbl">Obs. inseguras</label><input type="number" id="ob-inseg-c" value="0" min="0"></div>
+        </div>
+        <div style="margin-top:.625rem"><label class="flbl" style="margin-bottom:.375rem">Conductas inseguras observadas</label>
+          <div id="cb-c" style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem;max-height:180px;overflow-y:auto"></div>
+        </div>
+        <div class="save-row" style="margin-top:.75rem"><button class="btn btn-blue" onclick="saveObs('c')">Guardar</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Conductas de referencia</span><button class="btn btn-sm" onclick="toggleMgrConductas()">Editar lista</button></div>
+    <div id="chips-conductas" style="display:flex;flex-wrap:wrap;gap:.375rem"></div>
+    <div id="mgr-conductas" style="display:none;margin-top:.875rem;border-top:1px solid var(--brd);padding-top:.875rem">
+      <div style="display:flex;gap:.5rem;margin-bottom:.625rem">
+        <input type="text" id="nueva-conducta" placeholder="Nueva conducta..." style="flex:1">
+        <button class="btn btn-blue" onclick="addConducta()">Agregar</button>
+      </div>
+      <div class="tw"><table><thead><tr><th>Conducta</th><th>Registrada</th><th></th></tr></thead><tbody id="tb-conductas"></tbody></table></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Conductas inseguras — análisis</span></div>
+    <div class="g2" style="margin-top:.5rem">
+      <div><div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:.5rem">📅 Período activo</div><div class="ch" style="height:260px"><canvas id="c-conductas-mes"></canvas></div></div>
+      <div><div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:.5rem">📊 Acumulado histórico</div><div class="ch" style="height:260px"><canvas id="c-conductas"></canvas></div></div>
+    </div>
+  </div>
+  <!-- SEMÁFOROS OBS -->
+  <div class="card">
+    <div class="card-hd"><span class="card-title">% observaciones seguras por sector — propio</span><div style="display:flex;gap:.875rem" id="obs-legend-p"></div></div>
+    <div id="sem-sector" style="display:grid;grid-template-columns:1fr 1fr;gap:.375rem"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">% observaciones seguras por empresa — contratistas</span></div>
+    <div id="sem-empresa" style="display:grid;grid-template-columns:1fr 1fr;gap:.375rem"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">% observaciones seguras — turnos</span></div>
+    <div id="sem-turnos" style="display:grid;grid-template-columns:1fr 1fr;gap:.375rem"></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-hd"><span class="card-title">Historial propio</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Mes</th><th>Fecha</th><th>Sector</th><th>Observador</th><th>Tarea</th><th>Seg.</th><th>Inseg.</th><th>%</th><th>Conductas</th><th></th></tr></thead><tbody id="tb-obs-p"></tbody></table></div></div>
+    <div class="card"><div class="card-hd"><span class="card-title">Historial contratistas</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Mes</th><th>Fecha</th><th>Empresa</th><th>Observador</th><th>Tarea</th><th>Seg.</th><th>Inseg.</th><th>%</th><th>Conductas</th><th></th></tr></thead><tbody id="tb-obs-c"></tbody></table></div></div>
+  </div>
+  <div class="mod-complete-row">
+    <span class="status-txt" id="st-obs">Cargá las observaciones conductuales del período</span>
+    <button class="btn btn-green" onclick="markDone('obs')">✓ Marcar observaciones como completas</button>
+  </div>
+</div>
+
+<!-- ══ SUGERENCIAS ══ -->
+<div id="view-sugerencias" class="view">
+  <div class="kpi-grid" id="kpi-sug"></div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Estado anual de sugerencias</span><span class="badge">Sobreescribe si el año ya existe</span></div>
+    <div class="fgrid">
+      <div><label class="flbl">Año</label><select id="sg-anio"></select></div>
+      <div><label class="flbl">Cumplidas</label><input type="number" id="sg-cum" value="0" min="0"></div>
+      <div><label class="flbl">No aplicables</label><input type="number" id="sg-noa" value="0" min="0"></div>
+      <div><label class="flbl">En estudio</label><input type="number" id="sg-est" value="0" min="0"></div>
+      <div><label class="flbl">En ejecución</label><input type="number" id="sg-eje" value="0" min="0"></div>
+    </div>
+    <div class="save-row"><button class="btn btn-blue" onclick="saveSug()">Guardar</button></div>
+  </div>
+  <div class="card">
+    <div class="card-hd">
+      <span class="card-title">Distribución</span>
+      <select id="sug-filtro" onchange="renderSugPie()" style="width:auto;font-size:12px;padding:4px 8px"></select>
+    </div>
+    <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap">
+      <div style="width:200px;height:200px;flex-shrink:0"><canvas id="c-sug-pie"></canvas></div>
+      <div id="sug-legend" style="flex:1"></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-hd"><span class="card-title">Acumulado</span></div><div id="sug-acum"></div></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Historial</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Cumplidas</th><th>No apl.</th><th>En estudio</th><th>En ejec.</th><th>Total</th><th></th></tr></thead><tbody id="tb-sug"></tbody></table></div></div>
+  <div class="mod-complete-row">
+    <span class="status-txt" id="st-sug">Actualizá el estado de sugerencias</span>
+    <button class="btn btn-green" onclick="markDone('sug')">✓ Marcar sugerencias como completas</button>
+  </div>
+</div>
+
+<!-- ══ PRP ══ -->
+<div id="view-prp" class="view">
+  <div class="kpi-grid" id="kpi-prp"></div>
+  <div class="g2">
+    <div>
+      <div id="lb-prp" class="lock-banner">🔒 Período cerrado</div>
+      <div class="card" id="card-prp">
+        <div class="card-hd"><span class="card-title">Trabajo en caliente</span><span class="badge badge-red">Caliente</span></div>
+        <div class="fgrid">
+          <div><label class="flbl">Fecha</label><input type="date" id="pr-fecha-cal"></div>
+          <div><label class="flbl">Área</label><select id="pr-area"><option value="Clasificada">Área clasificada</option><option value="General">Área general</option></select></div>
+          <div class="f-full"><label class="flbl">Tipo de trabajo</label>
+            <select id="pr-tipo">
+              <option>Soldadura, amolado o llama expuesta</option>
+              <option>Ingreso de vehículo, grúa, retroexcavadora</option>
+              <option>Abrocado, agujereado, pistola de calor</option>
+              <option>Rotura de hormigón o excavación</option>
+              <option>Desmalezado y jardinería</option>
+            </select>
+          </div>
+          <div><label class="flbl">Sector / Área física</label><input type="text" id="pr-sector-cal" placeholder="Ej: Planta compresora"></div>
+        </div>
+        <div class="save-row"><button class="btn btn-blue" onclick="savePRPCal()">Registrar</button></div>
+      </div>
+    </div>
+    <div>
+      <div id="lb-prp-fri" class="lock-banner">🔒 Período cerrado</div>
+      <div class="card" id="card-prp-fri">
+        <div class="card-hd"><span class="card-title">Trabajos en frío</span><span class="badge">Frío</span></div>
+        <div class="fgrid">
+          <div><label class="flbl">Fecha</label><input type="date" id="pr-fecha-fri"></div>
+          <div><label class="flbl">Cantidad</label><input type="number" id="pr-cant-fri" value="1" min="1"></div>
+        </div>
+        <div class="save-row"><button class="btn btn-blue" onclick="savePRPFri()">Registrar</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-hd"><span class="card-title">Por tipo — período activo</span></div><div class="ch" style="height:230px"><canvas id="c-prp-tipo"></canvas></div></div>
+    <div class="card"><div class="card-hd"><span class="card-title">Clasificada vs general — período activo</span></div><div class="ch" style="height:230px"><canvas id="c-prp-area"></canvas></div></div>
+  </div>
+  <div class="card"><div class="card-hd"><span class="card-title">Trabajos en caliente</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Mes</th><th>Fecha</th><th>Tipo</th><th>Área</th><th>Sector</th><th></th></tr></thead><tbody id="tb-prp-cal"></tbody></table></div></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Trabajos en frío</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Mes</th><th>Cantidad</th><th></th></tr></thead><tbody id="tb-prp-fri"></tbody></table></div></div>
+  <div class="mod-complete-row">
+    <span class="status-txt" id="st-prp">Registrá los trabajos PRP del período</span>
+    <button class="btn btn-green" onclick="markDone('prp')">✓ Marcar PRP como completo</button>
+  </div>
+</div>
+
+<!-- ══ HISTÓRICO ══ -->
+<div id="view-historico" class="view">
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Cargar año histórico</span></div>
+    <div class="fgrid">
+      <div><label class="flbl">Año</label><select id="h-anio"></select></div>
+      <div><label class="flbl">Accidentes</label><input type="number" id="h-acc" value="0" min="0"></div>
+      <div><label class="flbl">Incidentes</label><input type="number" id="h-inc" value="0" min="0"></div>
+      <div><label class="flbl">In itínere</label><input type="number" id="h-itin" value="0" min="0"></div>
+    </div>
+    <div class="save-row"><button class="btn btn-blue" onclick="saveHist()">Guardar año</button></div>
+  </div>
+  <div class="card"><div class="card-hd"><span class="card-title">Comparación histórica</span></div><div class="ch" style="height:290px"><canvas id="c-hist"></canvas></div></div>
+  <div class="card"><div class="card-hd"><span class="card-title">Datos</span></div><div class="tw"><table><thead><tr><th>Año</th><th>Accidentes</th><th>Incidentes</th><th>In itínere</th><th></th></tr></thead><tbody id="tb-hist"></tbody></table></div></div>
+</div>
+
+<!-- ══ CIERRE ══ -->
+<div id="view-cierre" class="view">
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Estado del período</span></div>
+    <div id="cierre-estado" style="margin-bottom:1.25rem"></div>
+    <div style="display:flex;gap:.625rem;align-items:center;flex-wrap:wrap;padding:1rem;background:var(--sur2);border-radius:8px;border:1px solid var(--brd)">
+      <select id="cierre-mes" style="width:auto;font-size:13px"></select>
+      <select id="cierre-anio" style="width:auto;font-size:13px"></select>
+      <button class="btn btn-red" onclick="cerrarMes()">🔒 Cerrar período</button>
+      <button class="btn btn-amber" onclick="desbloquearMes()">🔓 Desbloquear</button>
+    </div>
+    <div id="chips-cerrados" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;min-height:24px"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title">Informe gerencia</span></div>
+    <p style="font-size:13px;color:var(--tx2);margin-bottom:1rem;line-height:1.6">Generá el informe mensual de seguridad para presentación a gerencia. Solo se pueden descargar períodos cerrados.</p>
+    <div style="display:flex;gap:.625rem;align-items:center;flex-wrap:wrap">
+      <select id="pdf-mes-sel" style="width:auto;font-size:13px;padding:6px 10px">
+        <option value="">— Seleccioná un período cerrado —</option>
+      </select>
+      <button class="btn btn-violet" onclick="printPDFMes()">⬇ Descargar informe</button>
+    </div>
+    <div id="pdf-no-cerrados" style="display:none;margin-top:.75rem;font-size:12px;color:var(--tx3)">No hay períodos cerrados aún.</div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<div class="toast" id="toast">Guardado</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+'use strict';
+const LOGO_B64="data:image/png;base64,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";
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".sb-logo img,#logo-img").forEach(i=>i.src=LOGO_B64);});
+
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const MESES_S=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const AÑOS=[2020,2021,2022,2023,2024,2025,2026,2027,2028];
+const ANO_HOY=new Date().getFullYear();
+const MES_HOY=new Date().getMonth();
+const ACC_GRAVES=['Grave'];
+const MODS=['acc','sol','en','cap','obs','sug','prp'];
+const MOD_NAMES={acc:'Accidentología',sol:'SOL',en:'Energías',cap:'Capacitación',obs:'Observaciones',sug:'Sugerencias',prp:'PRP'};
+const CONDUCTAS_DEFAULT=[
+  'No usa EPP correctamente','Posición ergonómica incorrecta','Uso inadecuado de herramientas',
+  'No respeta señalización de seguridad','Trabajo sin permiso habilitado',
+  'Falta de bloqueo y etiquetado (LOTO)','Acceso a zona restringida sin autorización',
+  'Manejo inadecuado de materiales peligrosos','No respeta distancias de seguridad',
+  'Uso de equipo sin verificación previa','Trabajo en altura sin arnés',
+  'Distracciones durante tareas críticas','Omisión de procedimiento operativo',
+  'Velocidad excesiva con vehículos/equipos','No reporta condición insegura'
+];
+const KEY='petrosafe_v3';
+let DB={
+  carga:[],acc:[],sol:[],en:[],cap:[],obs:[],sug:[],prp_cal:[],prp_fri:[],hist:[],
+  conductas:[...CONDUCTAS_DEFAULT],
+  meses_cerrados:[],
+  modulos_completos:{},  
+  dias_acc:0,dias_inc:0
+};
+
+const API_URL='https://script.google.com/macros/s/AKfycbxT0TD_H6TifFdTR0Q3G6VMi3PAl22aDzi7jldgtU3VISf7iQi7F8r8k1dGFXrk6zxZrA/exec';
+
+function showStatus(msg,col){
+  col=col||'#1545c0';
+  var el=document.getElementById('gs-status');
+  if(!el){
+    el=document.createElement('div');
+    el.id='gs-status';
+    el.style.cssText='position:fixed;top:0;left:0;right:0;color:#fff;font-size:13px;font-weight:500;text-align:center;padding:7px;z-index:99999;cursor:pointer;display:none';
+    el.onclick=function(){el.style.display='none';};
+    document.body.appendChild(el);
+  }
+  el.style.background=col;
+  el.style.display='block';
+  el.textContent=msg;
+  if(col!=='#c8152a')setTimeout(function(){el.style.display='none';},3500);
+}
+
+function jsonp(params){
+  return new Promise(function(resolve,reject){
+    var cb='cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+    params.callback=cb;
+    var url=API_URL+'?'+new URLSearchParams(params).toString();
+    var script=document.createElement('script');
+    var timer=setTimeout(function(){delete window[cb];if(script.parentNode)script.parentNode.removeChild(script);reject(new Error('Timeout'));},25000);
+    window[cb]=function(data){clearTimeout(timer);delete window[cb];if(script.parentNode)script.parentNode.removeChild(script);if(data&&data.ok)resolve(data.data);else reject(new Error((data&&data.error)||'Error API'));};
+    script.src=url;
+    script.onerror=function(){clearTimeout(timer);delete window[cb];reject(new Error('Error de red'));};
+    document.head.appendChild(script);
+  });
+}
+
+function dbToSheets(db){
+  var sheets={};
+  sheets.acc=(db.acc||[]).map(function(r){var c=Object.assign({},r);delete c.adjunto;delete c.adjuntoNombre;return c;});
+  ['carga','sol','en','cap','sug','prp_cal','prp_fri','hist'].forEach(function(k){sheets[k]=db[k]||[];});
+  sheets.obs=(db.obs||[]).map(function(r){var c=Object.assign({},r);c.conductas=JSON.stringify(r.conductas||[]);return c;});
+  sheets.conductas=(db.conductas||[]).map(function(c){return {nombre:c};});
+  sheets.meses_cerrados=(db.meses_cerrados||[]).map(function(k){return {key:k};});
+  sheets.modulos_completos=Object.keys(db.modulos_completos||{}).map(function(k){return {key:k,value:JSON.stringify(db.modulos_completos[k])};});
+  return sheets;
+}
+
+async function subirASheets(){
+  var sheets=dbToSheets(DB);
+  var keys=Object.keys(sheets);
+  var ok=0;
+  showStatus('☁ Iniciando subida...','#1545c0');
+  for(var i=0;i<keys.length;i++){
+    var key=keys[i];
+    var rows=sheets[key]||[];
+    showStatus('☁ Subiendo '+key+' ('+(i+1)+'/'+keys.length+')...','#1545c0');
+    try{
+      var CHUNK=10;
+      if(rows.length===0){
+        await jsonp({action:'writesheet',sheet:key,data:encodeURIComponent('[]'),append:'0',offset:'0'});
+      } else {
+        for(var j=0;j<rows.length;j+=CHUNK){
+          var chunk=rows.slice(j,j+CHUNK);
+          await jsonp({action:'writesheet',sheet:key,data:encodeURIComponent(JSON.stringify(chunk)),append:j>0?'1':'0',offset:String(j)});
+          if(rows.length>CHUNK)await new Promise(function(r){setTimeout(r,1000);});
+        }
+      }
+      ok++;
+    } catch(e){
+      console.error('Error en '+key,e);
+      showStatus('⚠ Error en '+key+': '+e.message,'#c8152a');
+      await new Promise(function(r){setTimeout(r,1000);});
+    }
+    await new Promise(function(r){setTimeout(r,400);});
+  }
+  showStatus('✓ Subida completa ('+ok+'/'+keys.length+' pestañas)','#0a7c4e');
+  toast('✓ Datos subidos a Google Sheets');
+}
+
+async function cargarDeSheets(){
+  showStatus('⏳ Cargando desde Google Sheets...','#1545c0');
+  try{
+    var raw=await jsonp({action:'readall'});
+    if(raw){
+      DB.carga=raw.carga||[];
+      DB.acc=raw.acc||[];
+      DB.sol=raw.sol||[];
+      DB.en=raw.en||[];
+      DB.cap=raw.cap||[];
+      DB.sug=raw.sug||[];
+      DB.prp_cal=raw.prp_cal||[];
+      DB.prp_fri=raw.prp_fri||[];
+      DB.hist=raw.hist||[];
+      if(raw.obs&&raw.obs.length)DB.obs=raw.obs.map(function(r){if(typeof r.conductas==='string'){try{r.conductas=JSON.parse(r.conductas);}catch(e){r.conductas=[];}}return r;});
+      if(raw.conductas&&raw.conductas.length)DB.conductas=raw.conductas.map(function(r){return r.nombre||'';}).filter(Boolean);
+      if(raw.meses_cerrados&&raw.meses_cerrados.length)DB.meses_cerrados=raw.meses_cerrados.map(function(r){return String(r.key||'');});
+      if(raw.modulos_completos&&raw.modulos_completos.length){DB.modulos_completos={};raw.modulos_completos.forEach(function(r){if(r.key)try{DB.modulos_completos[r.key]=JSON.parse(r.value||'[]');}catch(e){DB.modulos_completos[r.key]=[];}});}
+      if(!DB.conductas||!DB.conductas.length)DB.conductas=[].concat(CONDUCTAS_DEFAULT);
+      recalcDias();persist();renderAll();
+      showStatus('✓ Datos cargados desde Google Sheets','#0a7c4e');
+      toast('✓ Datos cargados');
+    }
+  } catch(e){
+    showStatus('⚠ Error al cargar: '+e.message,'#c8152a');
+  }
+}
+
+function loadDB(){
+  try{
+    const s=localStorage.getItem(KEY);
+    if(s){
+      const d=JSON.parse(s);
+      DB=Object.assign({carga:[],acc:[],sol:[],en:[],cap:[],obs:[],sug:[],prp_cal:[],prp_fri:[],hist:[],conductas:[],meses_cerrados:[],modulos_completos:{},dias_acc:0,dias_inc:0},d);
+      if(!DB.conductas?.length)DB.conductas=[...CONDUCTAS_DEFAULT];
+      if(!DB.meses_cerrados)DB.meses_cerrados=[];
+      if(!DB.prp_cal)DB.prp_cal=[];
+      if(!DB.prp_fri)DB.prp_fri=[];
+      if(!DB.modulos_completos)DB.modulos_completos={};
+      if(DB.meses_cerrados.length)DB.meses_cerrados=DB.meses_cerrados.map(k=>{const p=k.split('-');return p.length===2?`${+p[0]}-${+p[1]}`:k;});
+    }
+  }catch(e){}
+  // Auto-load from Sheets after local load
+  setTimeout(autoLoadFromSheets,500);
+}
+
+async function autoLoadFromSheets(){
+  showStatus('⏳ Cargando desde Google Sheets...','#1545c0');
+  try{
+    var raw=await jsonp({action:'readall'});
+    if(raw){
+      DB.carga=raw.carga||DB.carga||[];
+      DB.acc=raw.acc||DB.acc||[];
+      DB.sol=raw.sol||DB.sol||[];
+      DB.en=raw.en||DB.en||[];
+      DB.cap=raw.cap||DB.cap||[];
+      DB.sug=raw.sug||DB.sug||[];
+      DB.prp_cal=raw.prp_cal||DB.prp_cal||[];
+      DB.prp_fri=raw.prp_fri||DB.prp_fri||[];
+      DB.hist=raw.hist||DB.hist||[];
+      if(raw.obs&&raw.obs.length)DB.obs=raw.obs.map(function(r){if(typeof r.conductas==='string'){try{r.conductas=JSON.parse(r.conductas);}catch(e){r.conductas=[];}}return r;});
+      if(raw.conductas&&raw.conductas.length)DB.conductas=raw.conductas.map(function(r){return r.nombre||'';}).filter(Boolean);
+      if(raw.meses_cerrados&&raw.meses_cerrados.length)DB.meses_cerrados=raw.meses_cerrados.map(function(r){return String(r.key||'');});
+      if(raw.modulos_completos&&raw.modulos_completos.length){DB.modulos_completos={};raw.modulos_completos.forEach(function(r){if(r.key)try{DB.modulos_completos[r.key]=JSON.parse(r.value||'[]');}catch(e){DB.modulos_completos[r.key]=[];}});}
+      if(!DB.conductas||!DB.conductas.length)DB.conductas=[...CONDUCTAS_DEFAULT];
+      try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}
+      recalcDias();
+      renderAll();
+      showStatus('✓ Datos actualizados','#0a7c4e');
+    }
+  }catch(e){
+    showStatus('⚠ Sin conexión — usando datos locales','#b45309');
+  }
+}
+loadDB();
+const $=id=>document.getElementById(id);
+const val=id=>{const e=$(id);return e?e.value:'';};
+const setVal=(id,v)=>{const e=$(id);if(e)e.value=v;};
+const msN=i=>MESES_S[+i]||'';
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}
+  syncToSheets();
+}
+
+var _syncTimer=null;
+function syncToSheets(){
+  if(_syncTimer)clearTimeout(_syncTimer);
+  _syncTimer=setTimeout(async function(){
+    var sheets=dbToSheets(DB);
+    var keys=Object.keys(sheets);
+    showStatus('☁ Sincronizando...','#1545c0');
+    var errors=0;
+    for(var i=0;i<keys.length;i++){
+      var key=keys[i];
+      var rows=sheets[key]||[];
+      try{
+        var CHUNK=10;
+        if(rows.length===0){
+          await jsonp({action:'writesheet',sheet:key,data:encodeURIComponent('[]'),append:'0',offset:'0'});
+        }else{
+          for(var j=0;j<rows.length;j+=CHUNK){
+            var chunk=rows.slice(j,j+CHUNK);
+            await jsonp({action:'writesheet',sheet:key,data:encodeURIComponent(JSON.stringify(chunk)),append:j>0?'1':'0',offset:String(j)});
+            if(rows.length>CHUNK)await new Promise(function(r){setTimeout(r,800);});
+          }
+        }
+      }catch(e){errors++;console.error('Sync error '+key,e);}
+      await new Promise(function(r){setTimeout(r,400);});
+    }
+    if(errors===0)showStatus('✓ Sincronizado','#0a7c4e');
+    else showStatus('⚠ Sincronización parcial','#c8152a');
+  },2000);
+}
+function toast(msg='Guardado'){
+  const t=$('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+function validate(checks){
+  const miss=checks.filter(c=>!c.v||(typeof c.v==='string'&&!c.v.trim()));
+  if(miss.length){alert('Completá los campos:\n• '+miss.map(c=>c.l).join('\n• '));return false;}
+  return true;
+}
+function getPeriod(){return{mes:+val('sel-mes'),anio:+val('sel-anio')};}
+function periodKey(m,a){return`${+a}-${+m}`;}
+function activePeriodKey(){const{mes,anio}=getPeriod();return periodKey(mes,anio);}
+function getModulosCompletos(){return DB.modulos_completos[activePeriodKey()]||[];}
+function isDone(mod){return getModulosCompletos().includes(mod);}
+function markDone(mod){
+  const key=activePeriodKey();
+  if(!DB.modulos_completos[key])DB.modulos_completos[key]=[];
+  if(!DB.modulos_completos[key].includes(mod)){
+    DB.modulos_completos[key].push(mod);
+    persist();renderAll();
+    toast(`${MOD_NAMES[mod]} marcado como completo ✓`);
+  }
+}
+const mkKey=(m,a)=>`${+a}-${+m}`;
+function isCerrado(m,a){return DB.meses_cerrados.some(x=>String(x)===mkKey(m,a));}
+function checkGuardar(m,a){
+  if(isCerrado(m,a)){alert(`⚠️ ${MESES[m]} ${a} está cerrado.\nDesbloquealo en Cierre de período.`);return false;}
+  return true;
+}
+function checkEliminar(arr,i){
+  const r=DB[arr]?.[i];if(!r)return true;
+  let m=r.mes??null,a=r.anio??null;
+  if(r.fecha&&m===null){const d=new Date(r.fecha+'T00:00:00');m=d.getMonth();a=d.getFullYear();}
+  if(m!==null&&a!==null&&isCerrado(m,a)){alert(`⚠️ ${MESES[m]} ${a} está cerrado.`);return false;}
+  return true;
+}
+function cerrarMes(){
+  const m=+val('cierre-mes'),a=+val('cierre-anio'),key=mkKey(m,a);
+  if(DB.meses_cerrados.some(x=>String(x)===key)){toast('Ya está cerrado');return;}
+  if(!confirm(`¿Cerrar ${MESES[m]} ${a}?\nNo se podrán modificar sus registros.`))return;
+  DB.meses_cerrados.push(key);persist();renderAll();
+  toast(`${MESES[m]} ${a} cerrado 🔒`);
+}
+function desbloquearMes(){
+  const m=+val('cierre-mes'),a=+val('cierre-anio'),key=mkKey(m,a);
+  if(!DB.meses_cerrados.some(x=>String(x)===key)){toast('No está cerrado');return;}
+  const pwd=prompt(`Contraseña para desbloquear ${MESES[m]} ${a}:`);
+  if(pwd===null)return;
+  if(pwd!=='SELGUS'){alert('Contraseña incorrecta.');return;}
+  DB.meses_cerrados=DB.meses_cerrados.filter(x=>String(x)!==key);
+  persist();renderAll();toast(`${MESES[m]} ${a} desbloqueado 🔓`);
+}
+const PAGE_NAMES={
+  resumen:'Resumen ejecutivo',accidentologia:'Accidentología',sol:'Auditorías SOL',
+  energia:'Energías peligrosas',capacitacion:'Capacitación',observaciones:'Obs. conductuales',
+  sugerencias:'Sugerencias',prp:'Riesgos PRP',historico:'Histórico 10 años',
+  cierre:'Cierre de período',informe:'Informe gerencia'
+};
+function goView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $(`view-${id}`)?.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector(`[data-view="${id}"]`)?.classList.add('active');
+  $('page-title').textContent=PAGE_NAMES[id]||id;
+  $('page-sub').textContent='';
+  renderAll();
+}
+document.querySelectorAll('.nav-item').forEach(n=>n.addEventListener('click',()=>goView(n.dataset.view)));
+function onPeriodChange(){
+  clearFormFields();
+  renderAll();
+}
+function clearFormFields(){
+  const fields=['cm-hs-p','cm-hs-c','a-fecha','a-area','a-desc','a-dp',
+    'sol-sector-p','sol-pct-p','sol-sector-c','sol-pct-c',
+    'en-fecha','en-area','en-desc',
+    'cp-fecha','cp-tema','cp-hs','cp-part',
+    'ob-fecha-p','ob-observador-p','ob-tarea-p','ob-seg-p','ob-inseg-p',
+    'ob-fecha-c','ob-empresa-c','ob-observador-c','ob-tarea-c','ob-seg-c','ob-inseg-c',
+    'pr-fecha-cal','pr-sector-cal','pr-cant-fri'];
+  fields.forEach(id=>{
+    const el=$(id);if(!el)return;
+    if(el.type==='number')el.value='0';
+    else if(el.type==='date'||el.type==='text')el.value='';
+    else if(el.tagName==='TEXTAREA')el.value='';
+  });
+  document.querySelectorAll('#cb-p input,#cb-c input').forEach(c=>c.checked=false);
+  const{mes,anio}=getPeriod();
+  const cargaRec=DB.carga.find(r=>r.mes===mes&&r.anio===anio);
+  if(cargaRec){setVal('cm-hs-p',cargaRec.hs_p||0);setVal('cm-hs-c',cargaRec.hs_c||0);}
+}
+function fillSelects(){
+  ['ob-mes-p','ob-mes-c','pr-mes-cal','pr-mes-fri'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.innerHTML=MESES.map((m,i)=>`<option value="${i}"${i===MES_HOY?' selected':''}>${m} ${ANO_HOY}</option>`).join('');
+  });
+  ['sol-anio-p','sol-anio-c','ob-anio-p','ob-anio-c','sg-anio','pr-anio-cal','pr-anio-fri','h-anio'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.innerHTML=AÑOS.map(y=>`<option value="${y}"${y===ANO_HOY?' selected':''}>${y}</option>`).join('');
+  });
+  ['cierre-mes'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.innerHTML=MESES.map((m,i)=>`<option value="${i}"${i===MES_HOY?' selected':''}>${m}</option>`).join('');
+  });
+  ['cierre-anio'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.innerHTML=AÑOS.map(y=>`<option value="${y}"${y===ANO_HOY?' selected':''}>${y}</option>`).join('');
+  });
+  const sm=$('sel-mes'),sa=$('sel-anio');
+  if(sm)sm.innerHTML=MESES.map((m,i)=>`<option value="${i}"${i===MES_HOY?' selected':''}>${m}</option>`).join('');
+  if(sa)sa.innerHTML=AÑOS.map(y=>`<option value="${y}"${y===ANO_HOY?' selected':''}>${y}</option>`).join('');
+}
+fillSelects();
+const calcIF=(acc,hs)=>hs>0?Math.round(acc*1e6/hs*100)/100:0;
+const calcIG=(dp,hs)=>hs>0?Math.round(dp*1e6/hs*100)/100:0;
+function recalcDias(){
+  const hoy=new Date();hoy.setHours(0,0,0,0);
+  const accs=DB.acc.filter(r=>r.fecha&&(r.clasif==='Accidente'||!r.clasif)&&['Moderado','Grave'].includes(r.tipo)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  if(accs.length){
+    DB.dias_acc=Math.max(0,Math.floor((hoy-new Date(accs[0].fecha+'T00:00:00'))/86400000));
+  }else{
+    // Sin accidentes registrados — calcular desde el 1ero de enero del año actual
+    const inicio=new Date(hoy.getFullYear(),0,1);
+    DB.dias_acc=Math.floor((hoy-inicio)/86400000);
+  }
+  const incs=DB.acc.filter(r=>r.fecha&&r.clasif==='Incidente').sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  if(incs.length){
+    DB.dias_inc=Math.max(0,Math.floor((hoy-new Date(incs[0].fecha+'T00:00:00'))/86400000));
+  }else{
+    const inicio=new Date(hoy.getFullYear(),0,1);
+    DB.dias_inc=Math.floor((hoy-inicio)/86400000);
+  }
+}
+function cerrarSinAcc(){recalcDias();persist();renderAll();toast(`Sin accidentes — ${DB.dias_acc} días`);}
+function cerrarSinInc(){recalcDias();persist();renderAll();toast(`Sin incidentes — ${DB.dias_inc} días`);}
+function saveCarga(){
+  const{mes,anio}=getPeriod();
+  if(!validate([{l:'Al menos horas propio o contratista',v:(+val('cm-hs-p')||+val('cm-hs-c'))>0?'ok':''}]))return;
+  if(!checkGuardar(mes,anio))return;
+  const rec={mes,anio,hs_p:+val('cm-hs-p')||0,hs_c:+val('cm-hs-c')||0};
+  const idx=DB.carga.findIndex(r=>r.mes===mes&&r.anio===anio);
+  idx>=0?DB.carga[idx]=rec:DB.carga.push(rec);
+  persist();renderAll();toast('Horas guardadas');
+}
+function updateTipoOpts(){
+  const tipo=$('a-tipo');
+  if(!tipo)return;
+  tipo.innerHTML='<option>Leve</option><option>Moderado</option><option>Grave</option>';
+  tipo.disabled=false;
+  tipo.style.opacity='1';
+}
+let _adjuntoData=null,_adjuntoName=null;
+function onAdjunto(input){
+  const file=input.files[0];if(!file)return;
+  if(file.size>5*1024*1024){alert('El archivo no puede superar 5MB');input.value='';return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    _adjuntoData=e.target.result;
+    _adjuntoName=file.name;
+    const nm=$('a-pdf-name');if(nm)nm.textContent=file.name;
+    const cl=$('a-pdf-clear');if(cl)cl.style.display='';
+  };
+  reader.readAsDataURL(file);
+}
+function clearAdjunto(){
+  _adjuntoData=null;_adjuntoName=null;
+  const inp=$('a-pdf');if(inp)inp.value='';
+  const nm=$('a-pdf-name');if(nm)nm.textContent='Sin archivo';
+  const cl=$('a-pdf-clear');if(cl)cl.style.display='none';
+}
+function descargarAdjunto(i){
+  const r=DB.acc[i];if(!r?.adjunto)return;
+  const a=document.createElement('a');
+  a.href=r.adjunto;a.download=r.adjuntoNombre||'informe';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+function saveAcc(){
+  const fecha=val('a-fecha');
+  if(!fecha){alert('Completá la fecha');return;}
+  const d=new Date(fecha+'T00:00:00');
+  if(!checkGuardar(d.getMonth(),d.getFullYear()))return;
+  DB.acc.push({mes:d.getMonth(),anio:d.getFullYear(),fecha,clasif:val('a-clasif'),tipo:val('a-tipo'),pers:val('a-pers'),dp:+val('a-dp')||0,area:val('a-area'),desc:val('a-desc'),adjunto:_adjuntoData||null,adjuntoNombre:_adjuntoName||null});
+  recalcDias();persist();renderAll();toast();
+  setVal('a-fecha','');setVal('a-area','');setVal('a-desc','');setVal('a-dp','0');clearAdjunto();
+}
+function saveSOL(t){
+  const a=+val(`sol-anio-${t}`),trim=val(`sol-trim-${t}`);
+  const m=trim==='T1'?0:trim==='T2'?3:trim==='T3'?6:9;
+  if(!validate([{l:'Sector',v:val(`sol-sector-${t}`)},{l:'% Cumplimiento',v:val(`sol-pct-${t}`)}]))return;
+  if(!checkGuardar(m,a))return;
+  DB.sol.push({anio:a,trim,sector:val(`sol-sector-${t}`),pct:+val(`sol-pct-${t}`)||0,tipo:t});
+  persist();renderAll();toast();
+  setVal(`sol-sector-${t}`,'');setVal(`sol-pct-${t}`,'');
+}
+function saveEn(){
+  const fecha=val('en-fecha');
+  if(!validate([{l:'Fecha',v:fecha},{l:'Área',v:val('en-area')},{l:'Descripción',v:val('en-desc')}]))return;
+  const d=new Date(fecha+'T00:00:00');
+  if(!checkGuardar(d.getMonth(),d.getFullYear()))return;
+  const{anio}=getPeriod();
+  DB.en.push({fecha,anio,area:val('en-area'),sector:val('en-sector'),desc:val('en-desc')});
+  persist();renderAll();toast();
+  setVal('en-fecha','');setVal('en-area','');setVal('en-desc','');
+}
+function saveCap(){
+  const fecha=val('cp-fecha');
+  if(!validate([{l:'Fecha',v:fecha},{l:'Tema',v:val('cp-tema')},{l:'Horas',v:+val('cp-hs')>0?'ok':''}]))return;
+  const d=new Date(fecha+'T00:00:00');
+  if(!checkGuardar(d.getMonth(),d.getFullYear()))return;
+  DB.cap.push({fecha,tipo:val('cp-tipo'),sector:val('cp-sector'),tema:val('cp-tema'),hs:+val('cp-hs')||0,part:+val('cp-part')||0});
+  persist();renderAll();toast();setVal('cp-fecha','');setVal('cp-tema','');
+}
+function saveObs(t){
+  const fecha_ob=val(`ob-fecha-${t}`);if(!fecha_ob){alert('Completá la fecha');return;}const _d_ob=new Date(fecha_ob+'T00:00:00');const m=_d_ob.getMonth(),a=_d_ob.getFullYear();
+  const empresa=t==='c'?val('ob-empresa-c'):'';
+  const seg=+val(`ob-seg-${t}`)||0,inseg=+val(`ob-inseg-${t}`)||0;
+  const checks=[
+    {l:'Fecha',v:val(`ob-fecha-${t}`)},
+    {l:'Observador',v:val(`ob-observador-${t}`)},
+    {l:'Tarea observada',v:val(`ob-tarea-${t}`)},
+    {l:'Al menos 1 observación',v:(seg+inseg)>0?'ok':''}
+  ];
+  if(t==='c')checks.push({l:'Empresa',v:empresa});
+  if(!validate(checks))return;
+  if(!checkGuardar(m,a))return;
+  const conductas=[...document.querySelectorAll(`#cb-${t} input:checked`)].map(c=>c.value);
+  DB.obs.push({mes:m,anio:a,tipo:t,sector:t==='p'?val('ob-sector-p'):'',empresa,
+    fecha:val(`ob-fecha-${t}`),observador:val(`ob-observador-${t}`),tarea:val(`ob-tarea-${t}`),
+    seg,inseg,conductas});
+  persist();
+  setVal(`ob-seg-${t}`,'0');setVal(`ob-inseg-${t}`,'0');
+  setVal(`ob-fecha-${t}`,'');setVal(`ob-observador-${t}`,'');setVal(`ob-tarea-${t}`,'');
+  if(t==='c')setVal('ob-empresa-c','');
+  document.querySelectorAll(`#cb-${t} input`).forEach(c=>c.checked=false);
+  renderAll();toast('Observación guardada');
+}
+function saveSug(){
+  const a=+val('sg-anio');
+  const cum=+val('sg-cum')||0,noa=+val('sg-noa')||0,est=+val('sg-est')||0,eje=+val('sg-eje')||0;
+  if(!validate([{l:'Al menos un estado > 0',v:(cum+noa+est+eje)>0?'ok':''}]))return;
+  const rec={anio:a,cum,noa,est,eje};
+  const idx=DB.sug.findIndex(r=>r.anio===a);
+  idx>=0?DB.sug[idx]=rec:DB.sug.push(rec);
+  persist();renderAll();toast('Sugerencias guardadas');
+}
+function savePRPCal(){
+  const fecha=val('pr-fecha-cal');if(!fecha){alert('Completá la fecha');return;}const _d_prp=new Date(fecha+'T00:00:00');const m=_d_prp.getMonth(),a=_d_prp.getFullYear(),sector=val('pr-sector-cal').trim();
+  if(!validate([{l:'Fecha',v:fecha},{l:'Sector / Área',v:sector}]))return;
+  if(!checkGuardar(m,a))return;
+  DB.prp_cal.push({mes:m,anio:a,fecha,area:val('pr-area'),tipo:val('pr-tipo'),sector});
+  persist();renderAll();toast('Trabajo en caliente registrado');
+  setVal('pr-fecha-cal','');setVal('pr-sector-cal','');
+}
+function savePRPFri(){
+  const fecha_fri=val('pr-fecha-fri');const _d_fri=fecha_fri?new Date(fecha_fri+'T00:00:00'):new Date();const m=_d_fri.getMonth(),a=_d_fri.getFullYear();const cant=+val('pr-cant-fri')||1;
+  if(!checkGuardar(m,a))return;
+  DB.prp_fri.push({mes:m,anio:a,cant});
+  persist();renderAll();toast('Trabajos en frío registrados');setVal('pr-cant-fri','1');
+}
+function saveHist(){
+  const a=+val('h-anio');
+  const rec={anio:a,acc:+val('h-acc')||0,inc:+val('h-inc')||0,itin:+val('h-itin')||0};
+  const idx=DB.hist.findIndex(r=>r.anio===a);
+  idx>=0?DB.hist[idx]=rec:DB.hist.push(rec);
+  DB.hist.sort((a,b)=>a.anio-b.anio);
+  persist();renderAll();toast('Año guardado');
+}
+function delRec(arr,i){
+  if(!checkEliminar(arr,i))return;
+  DB[arr].splice(i,1);
+  if(arr==='acc')recalcDias();
+  persist();renderAll();
+}
+function toggleMgrConductas(){const m=$('mgr-conductas');m.style.display=m.style.display==='none'?'block':'none';}
+function addConducta(){
+  const v=val('nueva-conducta').trim();if(!v)return;
+  DB.conductas.push(v);persist();renderConductas();toast('Conducta agregada');setVal('nueva-conducta','');
+}
+function delConducta(i){DB.conductas.splice(i,1);persist();renderConductas();}
+function renderConductas(){
+  const uso={};DB.conductas.forEach(c=>uso[c]=0);
+  DB.obs.forEach(r=>{r.conductas?.forEach(c=>{if(uso[c]!==undefined)uso[c]++;});});
+  const chips=$('chips-conductas');
+  if(chips)chips.innerHTML=DB.conductas.map(c=>`<span style="background:var(--blt);color:var(--blue);padding:2px 10px;border-radius:20px;font-size:11px;font-weight:500;display:inline-block;margin-bottom:.25rem">${c}</span>`).join('');
+  const tb=$('tb-conductas');
+  if(tb)tb.innerHTML=DB.conductas.map((c,i)=>`<tr><td>${c}</td><td class="td-num">${uso[c]||0}</td><td><button class="btn btn-sm btn-danger" onclick="delConducta(${i})">Eliminar</button></td></tr>`).join('');
+  const cbHtml=DB.conductas.map(c=>`<label class="cond-check"><input type="checkbox" value="${c}"><span>${c}</span></label>`).join('');
+  ['cb-p','cb-c'].forEach(id=>{const el=$(id);if(el)el.innerHTML=cbHtml;});
+  const PAL=['#dc2626','#d97706','#f59e0b','#1a5fc8','#6d28d9','#0891b2','#15803d','#92400e','#be123c','#1e40af'];
+  const sorted=DB.conductas.map(c=>({c,n:uso[c]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+  const tot=sorted.reduce((s,x)=>s+x.n,0);
+  const ana=$('ana-conductas');
+  if(ana)ana.innerHTML=sorted.length?sorted.slice(0,5).map((x,i)=>{
+    const pct=tot>0?Math.round(x.n/tot*100):0,col=PAL[i]||'#64748b';
+    return`<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.625rem"><div style="width:22px;height:22px;border-radius:5px;background:${col};color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">${i+1}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x.c}</span><span style="font-size:12px;color:${col};font-weight:700;margin-left:.5rem;flex-shrink:0">${x.n}</span></div><div style="height:5px;background:var(--brd);border-radius:3px"><div style="height:5px;border-radius:3px;background:${col};width:${pct}%"></div></div></div></div>`;
+  }).join(''):'<div style="text-align:center;padding:1.25rem;color:var(--tx3);font-size:13px">Sin conductas registradas aún.</div>';
+}
+function kpiH(v,lbl,cls='neutral'){
+  return`<div class="kpi-h ${cls}"><span class="kpi-lbl" title="${lbl}">${lbl}</span><div class="kpi-val">${v}</div></div>`;
+}
+function kpi(v,lbl,note='',cls='neutral'){
+  return`<div class="kpi ${cls}"><div class="kpi-lbl">${lbl}</div><div class="kpi-val">${v}</div>${note?`<div class="kpi-note">${note}</div>`:''}</div>`;
+}
+function renderProgress(){
+  const{mes,anio}=getPeriod();
+  const key=periodKey(mes,anio);
+  const done=DB.modulos_completos[key]||[];
+  const locked=isCerrado(mes,anio);
+  const pm=$('prog-modules');
+  if(!pm)return;
+  pm.innerHTML=MODS.map(m=>{
+    const isDone=done.includes(m);
+    const cls=locked?'locked':isDone?'done':'';
+    const icon=locked?'🔒':isDone?'✓ ':'';
+    return`<span class="prog-mod ${cls}" onclick="${!locked?`goView('${m==='acc'?'accidentologia':m==='en'?'energia':m==='cap'?'capacitacion':m==='obs'?'observaciones':m==='sug'?'sugerencias':m}')`:''}">${icon}${MOD_NAMES[m]}</span>`;
+  }).join('');
+  const plbl=$('page-sub');
+  if(plbl&&$('view-resumen')?.classList.contains('active'))plbl.textContent='Acumulados históricos';
+  const modToView={acc:'accidentologia',sol:'sol',en:'energia',cap:'capacitacion',obs:'observaciones',sug:'sugerencias',prp:'prp'};
+  MODS.forEach(m=>{
+    const nc=$(`nc-${m}`);
+    if(nc)nc.textContent=locked?'🔒':done.includes(m)?'✓':'';
+  });
+  MODS.forEach(m=>{
+    const st=$(`st-${m}`);
+    if(st){
+      if(locked){st.textContent='Período cerrado';st.className='status-txt done';}
+      else if(done.includes(m)){st.textContent=`${MOD_NAMES[m]} completo ✓`;st.className='status-txt done';}
+      else{st.className='status-txt';}
+    }
+  });
+  const cargaRec=DB.carga.find(r=>r.mes===mes&&r.anio===anio);
+  if(cargaRec){setVal('cm-hs-p',cargaRec.hs_p||0);setVal('cm-hs-c',cargaRec.hs_c||0);}
+}
+function updateLocks(){
+  const{mes,anio}=getPeriod();
+  const checks=[
+    {lb:'lb-horas',card:'card-horas',m:()=>mes,a:()=>anio},
+    {lb:'lb-acc',  card:'card-acc',  m:()=>mes,a:()=>anio},
+    {lb:'lb-sol-p',card:'card-sol-p',m:()=>{const t=val('sol-trim-p');const ms=t==='T1'?[0,1,2]:t==='T2'?[3,4,5]:t==='T3'?[6,7,8]:[9,10,11];const a2=+val('sol-anio-p');return ms.every(mm=>DB.meses_cerrados.some(x=>String(x)===`${a2}-${mm}`))?0:-1;},a:()=>+val('sol-anio-p')},
+    {lb:'lb-sol-c',card:'card-sol-c',m:()=>{const t=val('sol-trim-c');const ms=t==='T1'?[0,1,2]:t==='T2'?[3,4,5]:t==='T3'?[6,7,8]:[9,10,11];const a2=+val('sol-anio-c');return ms.every(mm=>DB.meses_cerrados.some(x=>String(x)===`${a2}-${mm}`))?0:-1;},a:()=>+val('sol-anio-c')},
+    {lb:'lb-en',   card:'card-en',   m:()=>{const f=val('en-fecha');return f?new Date(f+'T00:00:00').getMonth():mes;},a:()=>{const f=val('en-fecha');return f?new Date(f+'T00:00:00').getFullYear():anio;}},
+    {lb:'lb-cap',  card:'card-cap',  m:()=>{const f=val('cp-fecha');return f?new Date(f+'T00:00:00').getMonth():mes;},a:()=>{const f=val('cp-fecha');return f?new Date(f+'T00:00:00').getFullYear():anio;}},
+    {lb:'lb-obs-p',card:'card-obs-p',m:()=>{const f=val('ob-fecha-p');return f?new Date(f+'T00:00:00').getMonth():-1;},a:()=>{const f=val('ob-fecha-p');return f?new Date(f+'T00:00:00').getFullYear():0;}},
+    {lb:'lb-obs-c',card:'card-obs-c',m:()=>{const f=val('ob-fecha-c');return f?new Date(f+'T00:00:00').getMonth():-1;},a:()=>{const f=val('ob-fecha-c');return f?new Date(f+'T00:00:00').getFullYear():0;}},
+    {lb:'lb-prp',card:'card-prp',m:()=>{const f=val('pr-fecha-cal');return f?new Date(f+'T00:00:00').getMonth():-1;},a:()=>{const f=val('pr-fecha-cal');return f?new Date(f+'T00:00:00').getFullYear():0;}},
+    {lb:'lb-prp-fri',card:'card-prp-fri',m:()=>{const f=val('pr-fecha-fri');return f?new Date(f+'T00:00:00').getMonth():-1;},a:()=>{const f=val('pr-fecha-fri');return f?new Date(f+'T00:00:00').getFullYear():0;}},
+  ];
+  checks.forEach(({lb,card,m,a})=>{
+    const locked=isCerrado(m(),a());
+    $(lb)?.classList.toggle('on',locked);
+    $(card)?.classList.toggle('locked',locked);
+  });
+}
+function renderTables(){
+  const{mes,anio}=getPeriod();
+  const tbRE=$('tb-res-eventos');
+  if(tbRE){
+    const todos=[...DB.acc].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+    const badge=$('badge-total-eventos');if(badge)badge.textContent=todos.length+' eventos';
+    tbRE.innerHTML=todos.length?todos.map(r=>`<tr>
+      <td>${r.fecha||'—'}</td>
+      <td><span class="pill ${r.clasif==='Incidente'?'pill-warn':'pill-bad'}">${r.clasif||'Accidente'}</span></td>
+      <td>${r.tipo}</td>
+      <td>${r.pers}</td>
+      <td>${r.area||''}</td>
+      <td class="td-num">${r.dp||0}</td>
+      <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.desc||''}</td>
+      <td>${r.adjunto?`<button class="btn btn-sm" onclick="descargarAdjunto(${DB.acc.indexOf(r)})" title="${r.adjuntoNombre||''}">📎</button>`:''}</td>
+    </tr>`).join(''):`<tr><td colspan="8" class="empty-row">Sin eventos registrados</td></tr>`;
+  }
+  const tbC=$('tb-carga');
+  if(tbC){
+    const rec=DB.carga.find(r=>r.mes===mes&&r.anio===anio);
+    if(rec){const i=DB.carga.indexOf(rec);const hp=rec.hs_p||0,hc=rec.hs_c||0;tbC.innerHTML=`<tr><td>${rec.anio}</td><td>${msN(rec.mes)}</td><td class="td-num">${hp.toLocaleString()}</td><td class="td-num">${hc.toLocaleString()}</td><td class="td-num">${(hp+hc).toLocaleString()}</td><td><button class="btn btn-sm btn-danger" onclick="delRec('carga',${i})">×</button></td></tr>`;}
+    else tbC.innerHTML=`<tr><td colspan="6" class="empty-row">Sin horas cargadas para ${msN(mes)} ${anio}</td></tr>`;
+  }
+  const tbA=$('tb-acc');
+  if(tbA){
+    const accPer=DB.acc.filter(r=>+r.mes===mes&&+r.anio===anio);
+    tbA.innerHTML=accPer.length?accPer.map(r=>{const i=DB.acc.indexOf(r);return`<tr><td>${r.fecha||'—'}</td><td><span class="pill ${r.clasif==='Incidente'?'pill-warn':r.clasif==='In itínere'?'pill-ok':'pill-bad'}">${r.clasif||'Accidente'}</span></td><td>${r.tipo}</td><td>${r.pers}</td><td>${r.area||''}</td><td class="td-num">${r.dp||0}</td><td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.desc||''}</td><td style="white-space:nowrap">${r.adjunto?`<button class="btn btn-sm" onclick="descargarAdjunto(${i})" title="${r.adjuntoNombre||'informe'}">📎</button>`:''}<button class="btn btn-sm btn-danger" onclick="delRec('acc',${i})">×</button></td></tr>`;}).join(''):`<tr><td colspan="8" class="empty-row">Sin eventos en ${msN(mes)} ${anio}</td></tr>`;
+  }
+  const iw=$('ifig-wrap');
+  if(iw){
+    if(!DB.carga.length){iw.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--tx3);font-size:13px">Cargá horas para ver los índices.</div>';}
+    else{
+      const rows=DB.carga.map(r=>{
+        const hp=r.hs_p||0,hc=r.hs_c||0,ht=hp+hc;
+        const nP=DB.acc.filter(a=>(ACC_GRAVES.includes(a.tipo)&&(a.clasif==='Accidente'||!a.clasif))&&a.mes===r.mes&&a.anio===r.anio&&a.pers==='Propio').length;
+        const nC=DB.acc.filter(a=>(ACC_GRAVES.includes(a.tipo)&&(a.clasif==='Accidente'||!a.clasif))&&a.mes===r.mes&&a.anio===r.anio&&a.pers==='Contratista').length;
+        const dpP=DB.acc.filter(a=>a.mes===r.mes&&a.anio===r.anio&&a.pers==='Propio').reduce((s,a)=>s+(a.dp||0),0);
+        const dpC=DB.acc.filter(a=>a.mes===r.mes&&a.anio===r.anio&&a.pers==='Contratista').reduce((s,a)=>s+(a.dp||0),0);
+        const ifP=calcIF(nP,hp),ifC=calcIF(nC,hc),ifT=calcIF(nP+nC,ht);
+        const igT=calcIG(dpP+dpC,ht);
+        const col=v=>v===0?'color:var(--green)':v<2?'color:var(--amber)':'color:var(--red)';
+        return`<tr><td class="td-bold">${msN(r.mes)} ${r.anio}</td><td class="td-num" style="${col(ifP)}">${ifP.toFixed(2)}</td><td class="td-num" style="${col(ifC)}">${ifC.toFixed(2)}</td><td class="td-num" style="${col(ifT)};font-weight:600">${ifT.toFixed(2)}</td><td class="td-num">${igT.toFixed(2)}</td></tr>`;
+      }).join('');
+      iw.innerHTML=`<div class="tw"><table><thead><tr><th>Período</th><th>IF Propio</th><th>IF Contrat.</th><th>IF Total</th><th>IG Total</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+  }
+  const tbH=$('tb-hist');
+  if(tbH)tbH.innerHTML=DB.hist.length?DB.hist.map((r,i)=>`<tr><td class="td-bold">${r.anio}</td><td class="td-num">${r.acc}</td><td class="td-num">${r.inc}</td><td class="td-num">${r.itin}</td><td><button class="btn btn-sm btn-danger" onclick="delRec('hist',${i})">×</button></td></tr>`).join(''):`<tr><td colspan="5" class="empty-row">Sin datos</td></tr>`;
+  const solP=DB.sol.filter(r=>r.tipo==='p'),solC=DB.sol.filter(r=>r.tipo==='c');
+  const solRow=r=>{const ri=DB.sol.indexOf(r);const cls=r.pct>=80?'pill-ok':r.pct>=60?'pill-warn':'pill-bad';return`<tr><td>${r.anio}</td><td>${r.trim}</td><td>${r.sector||''}</td><td><span class="pill ${cls}">${r.pct}%</span></td><td><button class="btn btn-sm btn-danger" onclick="delRec('sol',${ri})">×</button></td></tr>`;};
+  const tbSP=$('tb-sol-p'),tbSC=$('tb-sol-c');
+  if(tbSP)tbSP.innerHTML=solP.length?solP.map(solRow).join(''):`<tr><td colspan="5" class="empty-row">Sin registros</td></tr>`;
+  if(tbSC)tbSC.innerHTML=solC.length?solC.map(solRow).join(''):`<tr><td colspan="5" class="empty-row">Sin registros</td></tr>`;
+  renderTrimGrid();
+  const solSectores=['Bagging','U500','Extrusión','Polímeros','Catálisis','Servicios','Descargadero'];
+  const solSmap={};DB.sol.filter(r=>r.tipo==='p'&&solSectores.includes(r.sector)).forEach(r=>{
+    if(!solSmap[r.sector])solSmap[r.sector]={s:r.sector,sum:0,n:0};
+    solSmap[r.sector].sum+=r.pct;solSmap[r.sector].n++;
+  });
+  const solSdata=Object.values(solSmap).map(x=>({s:x.s,seg:x.sum,tot:x.n*100}));
+  const semSOL=$('sem-sol-sectores');
+  if(semSOL){
+    const sorted2=Object.values(solSmap).map(x=>({s:x.s,pct:Math.round(x.sum/x.n)})).sort((a,b)=>a.pct-b.pct);
+    if(!sorted2.length){semSOL.innerHTML='<div style="color:var(--tx3);font-size:12px;padding:.75rem;grid-column:1/-1">Sin datos cargados para estos sectores</div>';}
+    else semSOL.innerHTML=sorted2.map(d=>{
+      const ok=d.pct>=80,warn=d.pct>=60&&d.pct<80;
+      const barCol=ok?'#3B6D11':warn?'#BA7517':'#A32D2D';
+      const bg=ok?'rgba(59,109,17,.07)':warn?'rgba(186,117,23,.08)':'rgba(163,45,45,.07)';
+      const txCol=ok?'#3B6D11':warn?'#BA7517':'#A32D2D';
+      return`<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:${bg};border-left:3px solid ${barCol}">
+        <span style="font-size:12px;color:var(--tx);min-width:110px;flex-shrink:0">${d.s}</span>
+        <div style="flex:1;height:6px;background:var(--brd);border-radius:3px;overflow:hidden">
+          <div style="height:6px;border-radius:3px;background:${barCol};width:${d.pct}%"></div>
+        </div>
+        <span style="font-size:13px;font-weight:600;color:${txCol};min-width:38px;text-align:right">${d.pct}%</span>
+      </div>`;
+    }).join('');
+  }
+  const tbE=$('tb-en');
+  if(tbE){
+    const enPer=DB.en.filter(r=>r.fecha&&new Date(r.fecha+'T00:00:00').getMonth()===mes&&new Date(r.fecha+'T00:00:00').getFullYear()===anio);
+    tbE.innerHTML=enPer.length?enPer.map(r=>{const i=DB.en.indexOf(r);return`<tr><td>${r.fecha||'—'}</td><td>${r.area||''}</td><td>${r.sector||''}</td><td style="max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.desc||''}</td><td><button class="btn btn-sm btn-danger" onclick="delRec('en',${i})">×</button></td></tr>`;}).join(''):`<tr><td colspan="5" class="empty-row">Sin trabajos en ${msN(mes)} ${anio}</td></tr>`;
+  }
+  const tbCap=$('tb-cap');
+  if(tbCap){
+    const capPer=DB.cap.filter(r=>r.fecha&&new Date(r.fecha+'T00:00:00').getMonth()===mes&&new Date(r.fecha+'T00:00:00').getFullYear()===anio);
+    tbCap.innerHTML=capPer.length?capPer.map(r=>{const i=DB.cap.indexOf(r);return`<tr><td>${r.fecha||'—'}</td><td>${r.tipo}</td><td>${r.sector||''}</td><td>${r.tema||''}</td><td class="td-num">${r.hs}</td><td class="td-num">${r.part}</td><td><button class="btn btn-sm btn-danger" onclick="delRec('cap',${i})">×</button></td></tr>`;}).join(''):`<tr><td colspan="7" class="empty-row">Sin capacitaciones en ${msN(mes)} ${anio}</td></tr>`;
+  }
+  const obsRow=r=>{
+    const tot=(r.seg||0)+(r.inseg||0),pct=tot>0?Math.round((r.seg||0)*100/tot)+'%':'—';
+    const ri=DB.obs.indexOf(r);
+    const conds=r.conductas?.length?r.conductas.join(', '):'—';
+    return`<tr><td>${r.anio}</td><td>${msN(r.mes)}</td><td>${r.fecha||'—'}</td><td>${r.sector||r.empresa||''}</td><td>${r.observador||''}</td><td style="max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.tarea||''}</td><td class="td-num">${r.seg||0}</td><td class="td-num">${r.inseg||0}</td><td>${pct}</td><td style="max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--red)" title="${conds}">${conds}</td><td><button class="btn btn-sm btn-danger" onclick="delRec('obs',${ri})">×</button></td></tr>`;
+  };
+  const tbOP=$('tb-obs-p'),tbOC=$('tb-obs-c');
+  if(tbOP)tbOP.innerHTML=DB.obs.filter(r=>r.tipo==='p'&&r.mes===mes&&r.anio===anio).map(obsRow).join('')||`<tr><td colspan="11" class="empty-row">Sin observaciones en ${msN(mes)} ${anio}</td></tr>`;
+  if(tbOC)tbOC.innerHTML=DB.obs.filter(r=>r.tipo==='c'&&r.mes===mes&&r.anio===anio).map(obsRow).join('')||`<tr><td colspan="11" class="empty-row">Sin observaciones en ${msN(mes)} ${anio}</td></tr>`;
+  renderConductas();
+  const tbSug=$('tb-sug');
+  if(tbSug)tbSug.innerHTML=DB.sug.length?DB.sug.map((r,i)=>{const tot=r.cum+r.noa+r.est+r.eje;return`<tr><td class="td-bold">${r.anio}</td><td class="td-num">${r.cum}</td><td class="td-num">${r.noa}</td><td class="td-num">${r.est}</td><td class="td-num">${r.eje}</td><td class="td-num">${tot}</td><td><button class="btn btn-sm btn-danger" onclick="delRec('sug',${i})">×</button></td></tr>`;}).join(''):`<tr><td colspan="7" class="empty-row">Sin datos</td></tr>`;
+  const tbPC=$('tb-prp-cal'),tbPF=$('tb-prp-fri');
+  if(tbPC){
+    const prpCalPer=DB.prp_cal.filter(r=>r.mes===mes&&r.anio===anio);
+    tbPC.innerHTML=prpCalPer.length?prpCalPer.map(r=>{const i=DB.prp_cal.indexOf(r);return`<tr><td>${r.anio}</td><td>${msN(r.mes)}</td><td>${r.fecha||'—'}</td><td style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.tipo||''}</td><td><span class="pill ${r.area==='Clasificada'?'pill-bad':'pill-warn'}">${r.area||''}</span></td><td>${r.sector||''}</td><td><button class="btn btn-sm btn-danger" onclick="delRec('prp_cal',${i})">×</button></td></tr>`;}).join(''):`<tr><td colspan="7" class="empty-row">Sin trabajos en caliente en ${msN(mes)} ${anio}</td></tr>`;
+  }
+  if(tbPF){
+    const prpFriPer=DB.prp_fri.filter(r=>r.mes===mes&&r.anio===anio);
+    tbPF.innerHTML=prpFriPer.length?prpFriPer.map(r=>{const i=DB.prp_fri.indexOf(r);return`<tr><td>${r.anio}</td><td>${msN(r.mes)}</td><td class="td-num">${r.cant||1}</td><td><button class="btn btn-sm btn-danger" onclick="delRec('prp_fri',${i})">×</button></td></tr>`;}).join(''):`<tr><td colspan="4" class="empty-row">Sin trabajos en frío en ${msN(mes)} ${anio}</td></tr>`;
+  }
+  const cc=$('chips-cerrados');
+  if(cc)cc.innerHTML=DB.meses_cerrados.length?DB.meses_cerrados.map(k=>{const[a,m]=k.split('-');return`<span style="background:var(--rlt);color:var(--red);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:500;display:inline-block">🔒 ${MESES[+m]} ${a}</span>`;}).join(''):'<span style="font-size:12px;color:var(--tx3)">Sin períodos cerrados</span>';
+  const ce=$('cierre-estado');
+  if(ce){
+    const{mes,anio}=getPeriod();
+    const done=DB.modulos_completos[periodKey(mes,anio)]||[];
+    const locked=isCerrado(mes,anio);
+    const total=MODS.length,comp=done.length;
+    const pct=Math.round(comp/total*100);
+    const color=locked?'var(--red)':pct===100?'var(--green)':'var(--amber)';
+    ce.innerHTML=`<div style="margin-bottom:.875rem"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.375rem"><span style="font-size:13px;font-weight:500;color:var(--tx)">${locked?'🔒 Período cerrado':pct===100?'✅ Listo para cerrar':'📋 Completando período'}</span><span style="font-size:12px;color:${color};font-weight:600">${comp}/${total} módulos</span></div><div style="height:8px;background:var(--brd);border-radius:4px"><div style="height:8px;border-radius:4px;background:${color};width:${pct}%;transition:width .4s"></div></div></div><div style="display:flex;flex-wrap:wrap;gap:.375rem">${MODS.map(m=>{const ok=done.includes(m);return`<span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;background:${ok?'var(--glt)':'var(--sur2)'};color:${ok?'var(--green)':'var(--tx3)'};border:1px solid ${ok?'var(--green)':'var(--brd)'}">${ok?'✓ ':''} ${MOD_NAMES[m]}</span>`;}).join('')}</div>`;
+  }
+}
+function renderTrimGrid(){
+  const el=$('trim-grid');if(!el)return;
+  const trims=['T1','T2','T3','T4'],lbls={T1:'T1 Ene/Mar',T2:'T2 Abr/Jun',T3:'T3 Jul/Sep',T4:'T4 Oct/Dic'};
+  const{anio}=getPeriod();
+  el.innerHTML=trims.map(t=>{
+    const rp=DB.sol.find(r=>r.tipo==='p'&&r.anio===anio&&r.trim===t);
+    const rc=DB.sol.find(r=>r.tipo==='c'&&r.anio===anio&&r.trim===t);
+    const colP=rp?(rp.pct>=80?'var(--green)':rp.pct>=60?'var(--amber)':'var(--red)'):'var(--tx3)';
+    const colC=rc?(rc.pct>=80?'var(--green)':rc.pct>=60?'var(--amber)':'var(--red)'):'var(--tx3)';
+    return`<div class="trim-cell"><div class="trim-lbl">${lbls[t]}</div><div style="display:flex;gap:.5rem;justify-content:center;margin-top:.2rem"><div style="text-align:center"><div style="font-size:9px;color:var(--tx3)">P</div><div style="font-family:'DM Serif Display',serif;font-size:20px;color:${colP}">${rp?rp.pct+'%':'—'}</div></div><div style="width:1px;background:var(--brd);align-self:stretch"></div><div style="text-align:center"><div style="font-size:9px;color:var(--tx3)">C</div><div style="font-family:'DM Serif Display',serif;font-size:20px;color:${colC}">${rc?rc.pct+'%':'—'}</div></div></div><div class="trim-bar-bg"><div class="trim-bar-fill" style="width:${rp?Math.min(rp.pct,100):0}%;background:${colP}"></div></div></div>`;
+  }).join('');
+}
+function renderKPIs(){
+  const da=DB.dias_acc||0,di=DB.dias_inc||0;
+  const hsP=DB.carga.reduce((s,r)=>s+(r.hs_p||0),0);
+  const hsC=DB.carga.reduce((s,r)=>s+(r.hs_c||0),0);
+  const ht=hsP+hsC;
+  const accGraves=DB.acc.filter(r=>ACC_GRAVES.includes(r.tipo)&&(r.clasif==='Accidente'||!r.clasif));
+  const tInc=DB.acc.filter(r=>r.clasif==='Incidente'||(r.tipo==='Leve'&&!r.clasif)).length;
+  const tMenores=DB.acc.filter(r=>r.tipo==='Moderado').length;
+  const tItin=DB.acc.filter(r=>r.clasif==='In itínere').length;
+  const dpTot=DB.acc.reduce((s,r)=>s+(r.dp||0),0);
+  const ifT=calcIF(accGraves.length,ht);
+  const igT=calcIG(dpTot,ht);
+  const tCap=DB.cap.reduce((s,r)=>s+r.hs,0);
+  const si=DB.cap.filter(r=>r.tipo==='Seguridad Industrial').reduce((s,r)=>s+r.hs,0);
+  const brig=DB.cap.filter(r=>r.tipo==='Brigada').reduce((s,r)=>s+r.hs,0);
+  const ind=DB.cap.filter(r=>r.tipo==='Inducción').reduce((s,r)=>s+r.hs,0);
+  const sugCum=DB.sug.reduce((s,r)=>s+r.cum,0);
+  const sugEst=DB.sug.reduce((s,r)=>s+r.est,0);
+  const sugEje=DB.sug.reduce((s,r)=>s+r.eje,0);
+  const sugNoa=DB.sug.reduce((s,r)=>s+r.noa,0);
+  const totCal=DB.prp_cal.length;
+  const totFri=DB.prp_fri.reduce((s,r)=>s+(r.cant||1),0);
+  const obsAll=DB.obs;
+  const segAll=obsAll.reduce((s,r)=>s+(r.seg||0),0);
+  const totAll=obsAll.reduce((s,r)=>s+(r.seg||0)+(r.inseg||0),0);
+  const pctObs=totAll>0?Math.round(segAll*100/totAll):null;
+  const obsP=DB.obs.filter(r=>r.tipo==='p');
+  const obsC=DB.obs.filter(r=>r.tipo==='c');
+  const segP=obsP.reduce((s,r)=>s+(r.seg||0),0),totP=obsP.reduce((s,r)=>s+(r.seg||0)+(r.inseg||0),0);
+  const segC=obsC.reduce((s,r)=>s+(r.seg||0),0),totC=obsC.reduce((s,r)=>s+(r.seg||0)+(r.inseg||0),0);
+  const pctP=totP>0?Math.round(segP*100/totP):null;
+  const pctC=totC>0?Math.round(segC*100/totC):null;
+  const totSug=sugCum+sugNoa+sugEst+sugEje;
+  const kr=$('kpi-res-acc');
+  if(kr)kr.innerHTML=[
+    kpiH(da,'Días sin accidentes',da>30?'green':'red'),
+    kpiH(tInc,'Incidentes — acumulado',tInc===0?'neutral':'amber'),
+    kpiH(tItin,'In itínere',tItin===0?'neutral':'red'),
+    kpiH(ifT.toFixed(2),'IF',ifT===0?'green':ifT<2?'amber':'red'),
+    kpiH(igT.toFixed(2),'IG','blue'),
+  ].join('');
+  const ko2=$('kpi-res-obs');
+  if(ko2){
+    const totCond2=DB.obs.reduce((s,r)=>s+(r.conductas?.length||0),0);
+    ko2.innerHTML=[
+      kpi(pctObs!==null?pctObs+'%':'—','% seguras total','',pctObs===null?'neutral':pctObs>=80?'green':pctObs>=60?'amber':'red'),
+      kpi(pctP!==null?pctP+'%':'—','% seguras propio','',pctP===null?'neutral':pctP>=80?'green':pctP>=60?'amber':'red'),
+      kpi(pctC!==null?pctC+'%':'—','% seguras contrat.','',pctC===null?'neutral':pctC>=80?'green':pctC>=60?'amber':'red'),
+      kpi(totCond2,'Conductas inseg.','',totCond2===0?'neutral':'red'),
+      kpi(DB.obs.length,'Obs. totales','','blue'),
+    ].join('');
+  }
+  const kp2=$('kpi-res-prp');
+  if(kp2){
+    const clasif2=DB.prp_cal.filter(r=>r.area==='Clasificada').length;
+    const gral2=DB.prp_cal.filter(r=>r.area==='General').length;
+    kp2.innerHTML=[
+      kpi(totCal+totFri,'Total trabajos PRP','Acumulados','blue'),
+      kpi(totFri,'Trabajos en frío','Acumulados','neutral'),
+      kpi(totCal,'Trabajos en caliente','Acumulados',totCal===0?'neutral':'amber'),
+      kpi(clasif2,'Caliente área clasificada','',clasif2===0?'neutral':'red'),
+      kpi(gral2,'Caliente área general','','neutral'),
+    ].join('');
+  }
+  const ks2=$('kpi-res-sug');
+  if(ks2){
+    const totSug2=sugCum+sugNoa+sugEst+sugEje;
+    ks2.innerHTML=[
+      kpi(sugCum,'Cumplidas','Acumuladas',sugCum>0?'green':'neutral'),
+      kpi(sugNoa,'No aplicables','Acumuladas','neutral'),
+      kpi(sugEst,'En estudio','Pendientes',sugEst===0?'neutral':'amber'),
+      kpi(sugEje,'En ejecución','Pendientes',sugEje===0?'neutral':'amber'),
+      kpi(totSug2,'Total','','blue'),
+      kpi(totSug2>0?Math.round(sugCum/totSug2*100)+'%':'—','% cumplidas','',totSug2>0&&sugCum/totSug2>=0.8?'green':'neutral'),
+    ].join('');
+  }
+  const kc2=$('kpi-res-cap');
+  if(kc2)kc2.innerHTML=[
+    kpi(tCap+'hs','Horas totales acumuladas','','blue'),
+    kpi(si+'hs','Seg. Industrial','Acumuladas','green'),
+    kpi(ind+'hs','Inducción','Acumuladas','neutral'),
+    kpi(brig+'hs','Brigada','Acumuladas','amber'),
+  ].join('');
+  const ka=$('kpi-acc');if(ka)ka.innerHTML=[kpiH(da,'Días sin accidentes',da>30?'green':'red'),kpiH(tInc,'Incidentes — acumulado',tInc===0?'neutral':'amber'),kpiH(tItin,'In itínere',tItin===0?'neutral':'red'),kpiH(ifT.toFixed(2),'IF',ifT===0?'green':ifT<2?'amber':'red'),kpiH(igT.toFixed(2),'IG','blue')].join('');
+  const ke=$('kpi-en');
+  if(ke){
+    const {mes:enMes2,anio:enAnio2}=getPeriod();
+    const enPer=DB.en.filter(r=>r.fecha&&new Date(r.fecha+'T00:00:00').getMonth()===enMes2&&new Date(r.fecha+'T00:00:00').getFullYear()===enAnio2);
+    const sects2={};enPer.forEach(r=>{if(r.sector)sects2[r.sector]=(sects2[r.sector]||0)+1;});
+    const ms2=Object.keys(sects2).sort((a,b)=>sects2[b]-sects2[a])[0]||'—';
+    ke.innerHTML=kpi(enPer.length,'Período activo','','blue')+kpi(ms2,'Sector frecuente','','neutral')+kpi(DB.en.length,'Total acumulado','','neutral');
+  }
+  const kc=$('kpi-cap');
+  if(kc)kc.innerHTML=kpi(tCap+'hs','Horas totales','','blue')+kpi(DB.cap.length,'Actividades','','neutral')+kpi(si+'hs','Seg. Industrial','','green')+kpi(brig+'hs','Brigada','','amber')+kpi(ind+'hs','Inducción','','neutral');
+  const ko=$('kpi-obs');
+  if(ko){
+    const totCond=DB.obs.reduce((s,r)=>s+(r.conductas?.length||0),0);
+    ko.innerHTML=[
+      kpi(pctObs!==null?pctObs+'%':'—','% seguras total','',pctObs===null?'neutral':pctObs>=80?'green':pctObs>=60?'amber':'red'),
+      kpi(pctP!==null?pctP+'%':'—','% seguras propio','',pctP===null?'neutral':pctP>=80?'green':pctP>=60?'amber':'red'),
+      kpi(pctC!==null?pctC+'%':'—','% seguras contrat.','',pctC===null?'neutral':pctC>=80?'green':pctC>=60?'amber':'red'),
+      kpi(totCond,'Conductas inseguras','','red'),
+      kpi(DB.obs.length,'Obs. totales','','blue'),
+    ].join('');
+  }
+  const ks=$('kpi-sug');
+  if(ks)ks.innerHTML=kpi(sugCum,'Cumplidas','',sugCum>0?'green':'neutral')+kpi(sugNoa,'No aplicables','','neutral')+kpi(sugEst,'En estudio','',sugEst===0?'neutral':'amber')+kpi(sugEje,'En ejecución','',sugEje===0?'neutral':'amber')+kpi(totSug,'Total','','blue')+kpi(totSug>0?Math.round(sugCum/totSug*100)+'%':'—','% cumplidas','','neutral');
+  const kp=$('kpi-prp');
+  if(kp){
+    const {mes:prpM,anio:prpA}=getPeriod();
+    const prpCalP=DB.prp_cal.filter(r=>+r.mes===prpM&&+r.anio===prpA);
+    const prpFriP=DB.prp_fri.filter(r=>+r.mes===prpM&&+r.anio===prpA);
+    const nCalP=prpCalP.length,nFriP=prpFriP.reduce((s,r)=>s+(r.cant||1),0);
+    const clasifP=prpCalP.filter(r=>r.area==='Clasificada').length;
+    kp.innerHTML=kpi(nCalP+nFriP,'Total período','','blue')+kpi(nCalP,'En caliente','',nCalP===0?'neutral':'amber')+kpi(clasifP,'Clasificada','',clasifP===0?'neutral':'red')+kpi(nFriP,'En frío','','neutral')+kpi(DB.prp_cal.length,'Acumulado caliente','','neutral');
+  }
+}
+function renderSugPie(){
+  const filtro=val('sug-filtro')||'todos';
+  const data=filtro==='todos'?DB.sug:DB.sug.filter(r=>String(r.anio)===filtro);
+  const cum=data.reduce((s,r)=>s+r.cum,0),noa=data.reduce((s,r)=>s+r.noa,0);
+  const est=data.reduce((s,r)=>s+r.est,0),eje=data.reduce((s,r)=>s+r.eje,0);
+  const tot=cum+noa+est+eje;
+  if(CHS['c-sug-pie']){CHS['c-sug-pie'].destroy();delete CHS['c-sug-pie'];}
+  const pe=$('c-sug-pie');
+  if(pe&&tot>0)CHS['c-sug-pie']=new Chart(pe,{type:'pie',data:{labels:['Cumplidas','No apl.','En estudio','En ejec.'],datasets:[{data:[cum,noa,est,eje],backgroundColor:['#1a5fc8','#2d6a4f','#b45309','#f59e0b'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+  const leg=$('sug-legend');
+  if(leg){
+    const items=[['Cumplidas',cum,'#1a5fc8'],['No aplicables',noa,'#2d6a4f'],['En estudio',est,'#b45309'],['En ejecución',eje,'#f59e0b']];
+    const lbl=filtro==='todos'?'Acumulado total':'Año '+filtro;
+    leg.innerHTML=`<div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.625rem">${lbl}</div>`+
+      items.map(([l,v,col])=>{const pct=tot>0?Math.round(v/tot*100):0;return`<div style="display:flex;align-items:center;gap:.625rem;margin-bottom:.625rem"><div style="width:11px;height:11px;border-radius:3px;background:${col};flex-shrink:0"></div><div><div style="font-size:12px;font-weight:500">${l}</div><div style="font-family:'DM Serif Display',serif;font-size:22px;color:${col};line-height:1.1">${v}<span style="font-size:11px;color:var(--tx3);margin-left:3px">${pct}%</span></div></div></div>`;}).join('')+
+      (tot>0?`<div style="border-top:1px solid var(--brd);padding-top:.4rem;font-size:11px;color:var(--tx3)">Total: <strong style="color:var(--tx)">${tot}</strong></div>`:'');
+  }
+  const acum=$('sug-acum');
+  if(acum){
+    const totAll=DB.sug.reduce((s,r)=>s+r.cum+r.noa+r.est+r.eje,0);
+    const items=[['Cumplidas',DB.sug.reduce((s,r)=>s+r.cum,0),'#1a5fc8'],['No aplicables',DB.sug.reduce((s,r)=>s+r.noa,0),'#2d6a4f'],['En estudio',DB.sug.reduce((s,r)=>s+r.est,0),'#b45309'],['En ejecución',DB.sug.reduce((s,r)=>s+r.eje,0),'#f59e0b']];
+    acum.innerHTML=items.map(([l,v,col])=>{const pct=totAll>0?Math.round(v/totAll*100):0;return`<div style="display:flex;align-items:center;gap:.875rem;padding:.75rem 0;border-bottom:1px solid var(--brd)"><div style="min-width:130px;font-size:12px;font-weight:500">${l}</div><div style="flex:1;height:7px;background:var(--brd);border-radius:4px"><div style="height:7px;border-radius:4px;background:${col};width:${pct}%"></div></div><div style="min-width:70px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:20px;color:${col}">${v}</span><span style="font-size:10px;color:var(--tx3);margin-left:3px">${pct}%</span></div></div>`;}).join('')+(totAll?`<div style="display:flex;justify-content:space-between;padding:.625rem 0;font-size:11px;color:var(--tx3)"><span>Total</span><span style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--tx)">${totAll}</span></div>`:'');
+  }
+  const sf=$('sug-filtro');
+  if(sf){const años=[...new Set(DB.sug.map(r=>r.anio))].sort();const cur=sf.value;sf.innerHTML='<option value="todos">Todos los años</option>'+años.map(a=>`<option value="${a}"${String(a)===cur?' selected':''}>${a}</option>`).join('');}
+}
+const CHS={};
+function mkChart(id,cfg){if(CHS[id]){CHS[id].destroy();delete CHS[id];}const el=$(id);if(!el)return;CHS[id]=new Chart(el,cfg);}
+const BLUE='#1848c8',GREEN='#059669',RED='#e11d48',AMBER='#d97706',TEAL='#0ea5e9',TEAL2='#38bdf8';
+function bOpts(){return{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{color:'#8a9ab4',font:{size:10}},grid:{color:'rgba(0,0,0,.04)'}},x:{ticks:{color:'#8a9ab4',font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}}}};}
+function bOptsL(){const o=bOpts();o.plugins={legend:{display:true,position:'top',labels:{color:'#4a5a72',font:{size:10},boxWidth:9}}};return o;}
+function renderCharts(){
+  const msL=MESES_S;
+  const accD=msL.map((_,i)=>DB.acc.filter(r=>r.mes===i&&r.tipo!=='Leve').length);
+  const incD=msL.map((_,i)=>DB.acc.filter(r=>r.mes===i&&r.tipo==='Incidente').length);
+  const ifLbls=DB.carga.map(r=>msN(r.mes)+' '+r.anio);
+  const ifData=DB.carga.map(r=>{const ht=(r.hs_p||0)+(r.hs_c||0);const n=DB.acc.filter(a=>(ACC_GRAVES.includes(a.tipo)&&(a.clasif==='Accidente'||!a.clasif))&&a.mes===r.mes&&a.anio===r.anio).length;return calcIF(n,ht);});
+  const accPropD=msL.map((_,i)=>DB.acc.filter(r=>r.mes===i&&(r.clasif==='Accidente'||!r.clasif)&&r.pers==='Propio').length);
+  const accContD=msL.map((_,i)=>DB.acc.filter(r=>r.mes===i&&(r.clasif==='Accidente'||!r.clasif)&&r.pers==='Contratista').length);
+  const accOpts=bOptsL();
+  mkChart('c-res-acc-prop',{type:'bar',data:{labels:msL,datasets:[{label:'Propio',data:accPropD,backgroundColor:'rgba(225,29,72,.35)',borderColor:RED,borderWidth:1.5,borderRadius:4},{label:'Contratista',data:accContD,backgroundColor:'rgba(109,40,217,.35)',borderColor:'#7c3aed',borderWidth:1.5,borderRadius:4}]},options:accOpts});
+  const incPropD=msL.map((_,i)=>DB.acc.filter(r=>r.mes===i&&r.clasif==='Incidente'&&r.pers==='Propio').length);
+  const incContD=msL.map((_,i)=>DB.acc.filter(r=>r.mes===i&&r.clasif==='Incidente'&&r.pers==='Contratista').length);
+  mkChart('c-res-inc-prop',{type:'bar',data:{labels:msL,datasets:[{label:'Propio',data:incPropD,backgroundColor:'rgba(217,119,6,.35)',borderColor:AMBER,borderWidth:1.5,borderRadius:4},{label:'Contratista',data:incContD,backgroundColor:'rgba(14,165,233,.35)',borderColor:TEAL,borderWidth:1.5,borderRadius:4}]},options:bOptsL()});
+  const usoRes={};DB.conductas.forEach(c=>usoRes[c]=0);DB.obs.forEach(r=>{r.conductas?.forEach(c=>{if(usoRes[c]!==undefined)usoRes[c]++;});});
+  const srtRes=DB.conductas.map(c=>({c,n:usoRes[c]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+  const P10r=['#dc2626','#d97706','#f59e0b','#1848c8','#6d28d9','#0891b2','#15803d','#92400e','#be123c','#1e40af'];
+  if(srtRes.length){const coR=bOpts();coR.indexAxis='y';coR.scales.x={beginAtZero:true,ticks:{color:'#8a9ab4',font:{size:10}},grid:{color:'rgba(0,0,0,.04)'}};coR.scales.y={ticks:{color:'#334155',font:{size:10}},grid:{display:false}};mkChart('c-res-conductas',{type:'bar',data:{labels:srtRes.map(x=>x.c.length>38?x.c.slice(0,38)+'…':x.c),datasets:[{data:srtRes.map(x=>x.n),backgroundColor:srtRes.map((_,i)=>P10r[i]||'#64748b'),borderWidth:0,borderRadius:4}]},options:coR});}
+  const clasif3=DB.prp_cal.filter(r=>r.area==='Clasificada').length;
+  const gral3=DB.prp_cal.filter(r=>r.area==='General').length;
+  mkChart('c-res-prp-area',{type:'doughnut',data:{labels:['Área clasificada','Área general'],datasets:[{data:[clasif3||0,gral3||0],backgroundColor:['rgba(225,29,72,.75)','rgba(14,165,233,.6)'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#4a5a72',font:{size:11},boxWidth:12}}}}});
+  const sugPieEl=$('c-res-sug-pie');
+  if(sugPieEl){
+    const sc=DB.sug.reduce((s,r)=>s+r.cum,0),sn=DB.sug.reduce((s,r)=>s+r.noa,0),se=DB.sug.reduce((s,r)=>s+r.est,0),sj=DB.sug.reduce((s,r)=>s+r.eje,0),st2=sc+sn+se+sj;
+    if(CHS['c-res-sug-pie']){CHS['c-res-sug-pie'].destroy();delete CHS['c-res-sug-pie'];}
+    if(st2>0)CHS['c-res-sug-pie']=new Chart(sugPieEl,{type:'doughnut',data:{labels:['Cumplidas','No apl.','En estudio','En ejec.'],datasets:[{data:[sc,sn,se,sj],backgroundColor:['#1848c8','#2d6a4f','#b45309','#f59e0b'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+    const leg=$('res-sug-legend');
+    if(leg){const items=[['Cumplidas',sc,'#1848c8'],['No apl.',sn,'#2d6a4f'],['En estudio',se,'#b45309'],['En ejec.',sj,'#f59e0b']];leg.innerHTML=items.map(([l,v,col])=>{const pct=st2>0?Math.round(v/st2*100):0;return`<div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem"><div style="width:10px;height:10px;border-radius:2px;background:${col};flex-shrink:0"></div><div style="font-size:12px"><span style="font-weight:500">${l}</span> <span style="font-family:'DM Serif Display',serif;font-size:18px;color:${col}">${v}</span> <span style="font-size:10px;color:var(--tx3)">${pct}%</span></div></div>`;}).join('');}
+  }
+  const enSects2={};DB.en.forEach(r=>{if(r.sector)enSects2[r.sector]=(enSects2[r.sector]||0)+1;});
+  const esK2=Object.keys(enSects2).sort((a,b)=>enSects2[b]-enSects2[a]);
+  const enSO2=bOpts();enSO2.indexAxis='y';enSO2.scales.x={beginAtZero:true,ticks:{color:'#8a9ab4',font:{size:10}},grid:{color:'rgba(0,0,0,.04)'}};enSO2.scales.y={ticks:{color:'#334155',font:{size:10}},grid:{display:false}};
+  mkChart('c-res-en-sector',{type:'bar',data:{labels:esK2.length?esK2:['Sin datos'],datasets:[{data:esK2.length?esK2.map(k=>enSects2[k]):[0],backgroundColor:P10r,borderWidth:0,borderRadius:4}]},options:enSO2});
+  const enAreas={};DB.en.forEach(r=>{if(r.area)enAreas[r.area]=(enAreas[r.area]||0)+1;});
+  const eaK=Object.keys(enAreas).sort((a,b)=>enAreas[b]-enAreas[a]);
+  mkChart('c-res-en-area',{type:'bar',data:{labels:eaK.length?eaK:['Sin datos'],datasets:[{data:eaK.length?eaK.map(k=>enAreas[k]):[0],backgroundColor:['rgba(14,165,233,.6)','rgba(24,72,200,.6)','rgba(5,150,105,.6)','rgba(109,40,217,.6)','rgba(225,29,72,.6)','rgba(217,119,6,.6)'],borderWidth:0,borderRadius:4}]},options:enSO2});
+  const solP=DB.sol.filter(r=>r.tipo==='p'),solC=DB.sol.filter(r=>r.tipo==='c');
+  const trims4=['T1','T2','T3','T4'];
+  const solPbyTrim=trims4.map(t=>{const recs=solP.filter(r=>r.trim===t);return recs.length?Math.round(recs.reduce((s,r)=>s+r.pct,0)/recs.length):null;});
+  const solCbyTrim=trims4.map(t=>{const recs=solC.filter(r=>r.trim===t);return recs.length?Math.round(recs.reduce((s,r)=>s+r.pct,0)/recs.length):null;});
+  const solResOpts=bOptsL();solResOpts.scales.y={beginAtZero:true,max:100,ticks:{color:'#8a9ab4',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.04)'}};
+  const solOpts=bOpts();solOpts.scales.y={beginAtZero:true,max:100,ticks:{color:'#8a9ab4',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.04)'}};
+  solOpts.scales.x={ticks:{color:'#334155',font:{size:10},maxRotation:45,minRotation:30},grid:{display:false}};
+  mkChart('c-sol-p',{type:'bar',data:{labels:solP.map(r=>r.sector+' '+r.trim+'/'+String(r.anio).slice(-2)),datasets:[{data:solP.map(r=>r.pct),backgroundColor:solP.map(r=>r.pct>=80?'rgba(5,150,105,.5)':r.pct>=60?'rgba(217,119,6,.5)':'rgba(225,29,72,.5)'),borderColor:solP.map(r=>r.pct>=80?GREEN:r.pct>=60?AMBER:RED),borderWidth:1.5,borderRadius:4}]},options:solOpts});
+  const solOptsC=bOpts();solOptsC.scales.y={beginAtZero:true,max:100,ticks:{color:'#8a9ab4',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.04)'}};
+  solOptsC.scales.x={ticks:{color:'#334155',font:{size:10},maxRotation:35,minRotation:20},grid:{display:false}};
+  mkChart('c-sol-c',{type:'bar',data:{labels:solC.map(r=>(r.sector||'—')+' '+r.trim+'/'+String(r.anio).slice(-2)),datasets:[{data:solC.map(r=>r.pct),backgroundColor:solC.map(r=>r.pct>=80?'rgba(5,150,105,.5)':r.pct>=60?'rgba(217,119,6,.5)':'rgba(225,29,72,.5)'),borderColor:solC.map(r=>r.pct>=80?GREEN:r.pct>=60?AMBER:RED),borderWidth:1.5,borderRadius:4}]},options:solOptsC});
+  const capD=msL.map((_,i)=>DB.cap.filter(r=>r.fecha&&new Date(r.fecha+'T00:00:00').getMonth()===i).reduce((s,r)=>s+r.hs,0));
+  mkChart('c-cap',{type:'bar',data:{labels:msL,datasets:[{data:capD,backgroundColor:'rgba(26,95,200,.2)',borderColor:BLUE,borderWidth:1.5}]},options:bOpts()});
+  mkChart('c-if',{type:'line',data:{labels:ifLbls.length?ifLbls:['Sin datos'],datasets:[{label:'IF Total',data:ifData,borderColor:BLUE,backgroundColor:'rgba(24,72,200,.1)',tension:.3,pointRadius:4,borderWidth:2,fill:true},{label:'IF Propio',data:DB.carga.map(r=>{const n=DB.acc.filter(a=>(ACC_GRAVES.includes(a.tipo)&&(a.clasif==='Accidente'||!a.clasif))&&a.mes===r.mes&&a.anio===r.anio&&a.pers==='Propio').length;return calcIF(n,r.hs_p||0);}),borderColor:GREEN,borderDash:[4,3],tension:.3,pointRadius:3,borderWidth:1.5,fill:false}]},options:bOptsL()});
+  const igData=DB.carga.map(r=>{const dp=DB.acc.filter(a=>a.mes===r.mes&&a.anio===r.anio).reduce((s,a)=>s+(a.dp||0),0);return calcIG(dp,(r.hs_p||0)+(r.hs_c||0));});
+  mkChart('c-ig',{type:'line',data:{labels:ifLbls.length?ifLbls:['Sin datos'],datasets:[{data:igData,borderColor:TEAL,backgroundColor:'rgba(14,165,233,.1)',tension:.3,pointRadius:4,borderWidth:2,fill:true}]},options:bOpts()});
+  mkChart('c-hist',{type:'bar',data:{labels:DB.hist.map(r=>r.anio),datasets:[{label:'Acc.',data:DB.hist.map(r=>r.acc),backgroundColor:'rgba(225,29,72,.3)',borderColor:RED,borderWidth:1.5,borderRadius:4},{label:'Inc.',data:DB.hist.map(r=>r.inc),backgroundColor:'rgba(14,165,233,.3)',borderColor:TEAL,borderWidth:1.5,borderRadius:4},{label:'Itín.',data:DB.hist.map(r=>r.itin),backgroundColor:'rgba(24,72,200,.25)',borderColor:BLUE,borderWidth:1.5,borderRadius:4}]},options:bOptsL()});
+  const enSects={};const {mes:enMes,anio:enAnio}=getPeriod();DB.en.filter(r=>{if(!r.fecha)return false;const d=new Date(r.fecha+'T00:00:00');return d.getMonth()===enMes&&d.getFullYear()===enAnio;}).forEach(r=>{if(r.sector)enSects[r.sector]=(enSects[r.sector]||0)+1;});
+  const esK=Object.keys(enSects).sort((a,b)=>enSects[b]-enSects[a]);
+  const P8=['rgba(26,95,200,.7)','rgba(21,128,61,.7)','rgba(217,119,6,.7)','rgba(220,38,38,.6)','rgba(109,40,217,.6)','rgba(8,145,178,.6)','rgba(180,83,9,.6)','rgba(245,158,11,.6)'];
+  const enSO=bOpts();enSO.indexAxis='y';enSO.scales.x={beginAtZero:true,ticks:{color:'#8a9ab4',font:{size:10}},grid:{color:'rgba(0,0,0,.04)'}};enSO.scales.y={ticks:{color:'#334155',font:{size:10}},grid:{display:false}};
+  mkChart('c-en-sector',{type:'bar',data:{labels:esK.length?esK:['Sin datos'],datasets:[{data:esK.length?esK.map(k=>enSects[k]):[0],backgroundColor:P8,borderWidth:0,borderRadius:4}]},options:enSO});
+  const enMesD=msL.map((_,i)=>DB.en.filter(r=>r.fecha&&new Date(r.fecha+'T00:00:00').getMonth()===i&&new Date(r.fecha+'T00:00:00').getFullYear()===enAnio).length);
+  mkChart('c-en-mes',{type:'bar',data:{labels:msL,datasets:[{data:enMesD,backgroundColor:'rgba(14,165,233,.3)',borderColor:TEAL,borderWidth:1.5,borderRadius:4}]},options:bOpts()});
+  function semaforo(data,containerId){
+    const el=document.getElementById(containerId);if(!el)return;
+    const sorted=data.filter(x=>x.tot>0).map(x=>({s:x.s,pct:Math.round(x.seg*100/x.tot)})).sort((a,b)=>b.pct-a.pct);
+    if(!sorted.length){el.innerHTML='<div style="color:var(--tx3);font-size:12px;padding:.75rem">Sin datos</div>';return;}
+    el.innerHTML=sorted.map((d,i)=>{
+      const ok=d.pct>=80,warn=d.pct>=60&&d.pct<80;
+      const col=ok?'#1D9E75':warn?'#BA7517':'#A32D2D';
+      const bg=ok?'#E1F5EE':warn?'#FAEEDA':'#FCEBEB';
+      const tc=ok?'#085041':warn?'#633806':'#791F1F';
+      return`<div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:0.5px solid var(--brd)">
+        <span style="font-size:11px;color:var(--tx3);min-width:16px;text-align:right">${i+1}</span>
+        <div style="width:36px;height:36px;border-radius:50%;background:${bg};border:1.5px solid ${col};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <span style="font-size:${d.pct===100?'9':'11'}px;font-weight:500;color:${tc}">${d.pct}%</span>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px">${d.s}</div>
+          <div style="height:3px;background:var(--brd);border-radius:2px;overflow:hidden"><div style="height:3px;border-radius:2px;background:${col};width:${d.pct}%"></div></div>
+        </div>
+      </div>`;
+    }).join('');
+    // Footer resumen
+    const total=sorted.length,sobre=sorted.filter(d=>d.pct>=80).length,aten=sorted.filter(d=>d.pct>=60&&d.pct<80).length,crit=sorted.filter(d=>d.pct<60).length;
+    const prom=Math.round(sorted.reduce((s,d)=>s+d.pct,0)/total);
+    const pc=prom>=80?'#1D9E75':prom>=60?'#BA7517':'#A32D2D';
+    el.innerHTML+=`<div style="display:flex;gap:1rem;margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--brd)">
+      <div style="text-align:center"><div style="font-size:18px;font-weight:500;color:${pc}">${prom}%</div><div style="font-size:10px;color:var(--tx3)">promedio</div></div>
+      <div style="text-align:center"><div style="font-size:18px;font-weight:500;color:#1D9E75">${sobre}</div><div style="font-size:10px;color:var(--tx3)">sobre meta</div></div>
+      ${aten>0?`<div style="text-align:center"><div style="font-size:18px;font-weight:500;color:#BA7517">${aten}</div><div style="font-size:10px;color:var(--tx3)">atención</div></div>`:''}
+      ${crit>0?`<div style="text-align:center"><div style="font-size:18px;font-weight:500;color:#A32D2D">${crit}</div><div style="font-size:10px;color:var(--tx3)">crítico</div></div>`:''}
+    </div>`;
+  }
+  const sMap={};DB.obs.filter(r=>r.tipo==='p').forEach(r=>{const s=r.sector||'Sin sector';if(!sMap[s])sMap[s]={s,seg:0,tot:0};sMap[s].seg+=(r.seg||0);sMap[s].tot+=(r.seg||0)+(r.inseg||0);});
+  semaforo(Object.values(sMap),'sem-sector');
+  const eMap={};DB.obs.filter(r=>r.tipo==='c').forEach(r=>{const e=r.empresa||'Sin empresa';if(!eMap[e])eMap[e]={s:e,seg:0,tot:0};eMap[e].seg+=(r.seg||0);eMap[e].tot+=(r.seg||0)+(r.inseg||0);});
+  semaforo(Object.values(eMap),'sem-empresa');
+  const turnos=['Turno A','Turno B','Turno C','Turno D'];
+  const tMap={};DB.obs.filter(r=>r.tipo==='p'&&turnos.includes(r.sector)).forEach(r=>{const s=r.sector;if(!tMap[s])tMap[s]={s,seg:0,tot:0};tMap[s].seg+=(r.seg||0);tMap[s].tot+=(r.seg||0)+(r.inseg||0);});
+  semaforo(Object.values(tMap),'sem-turnos');
+  const uso={};DB.conductas.forEach(c=>uso[c]=0);DB.obs.forEach(r=>{r.conductas?.forEach(c=>{if(uso[c]!==undefined)uso[c]++;});});
+  const srtC=DB.conductas.map(c=>({c,n:uso[c]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+  const P10=['#dc2626','#d97706','#f59e0b','#1a5fc8','#6d28d9','#0891b2','#15803d','#92400e','#be123c','#1e40af'];
+  if(srtC.length){
+    const co=bOpts();co.indexAxis='y';co.scales.x={beginAtZero:true,ticks:{color:'#8a9ab4',font:{size:10}},grid:{color:'rgba(0,0,0,.04)'}};co.scales.y={ticks:{color:'#334155',font:{size:10}},grid:{display:false}};
+    mkChart('c-conductas',{type:'bar',data:{labels:srtC.map(x=>x.c.length>35?x.c.slice(0,35)+'…':x.c),datasets:[{data:srtC.map(x=>x.n),backgroundColor:srtC.map((_,i)=>P10[i]||'#64748b'),borderWidth:0,borderRadius:4}]},options:co});
+    const{mes,anio}=getPeriod();
+    const usoMes={};DB.conductas.forEach(c=>usoMes[c]=0);
+    DB.obs.filter(r=>r.mes===mes&&r.anio===anio).forEach(r=>{r.conductas?.forEach(c=>{if(usoMes[c]!==undefined)usoMes[c]++;});});
+    const srtMes=DB.conductas.map(c=>({c,n:usoMes[c]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+    const coM=bOpts();coM.indexAxis='y';coM.scales.x={beginAtZero:true,ticks:{color:'#8a9ab4',font:{size:10}},grid:{color:'rgba(0,0,0,.04)'}};coM.scales.y={ticks:{color:'#334155',font:{size:10}},grid:{display:false}};
+    if(srtMes.length){mkChart('c-conductas-mes',{type:'bar',data:{labels:srtMes.map(x=>x.c.length>35?x.c.slice(0,35)+'…':x.c),datasets:[{data:srtMes.map(x=>x.n),backgroundColor:srtMes.map((_,i)=>P10[i]||'#64748b'),borderWidth:0,borderRadius:4}]},options:coM});}
+    else{if(CHS['c-conductas-mes']){CHS['c-conductas-mes'].destroy();delete CHS['c-conductas-mes'];}const el=$('c-conductas-mes');if(el){const ctx=el.getContext('2d');ctx.clearRect(0,0,el.width,el.height);ctx.fillStyle='#b0bcd0';ctx.font='13px DM Sans,sans-serif';ctx.textAlign='center';ctx.fillText('Sin conductas en este período',el.width/2,el.height/2);}}
+  } else {
+    if(CHS['c-conductas']){CHS['c-conductas'].destroy();delete CHS['c-conductas'];}
+    if(CHS['c-conductas-mes']){CHS['c-conductas-mes'].destroy();delete CHS['c-conductas-mes'];}
+  }
+  const {mes:prpMes,anio:prpAnio}=getPeriod();
+  const prpCalPer=DB.prp_cal.filter(r=>+r.mes===prpMes&&+r.anio===prpAnio);
+  const prpFriPer=DB.prp_fri.filter(r=>+r.mes===prpMes&&+r.anio===prpAnio);
+  const tD={};prpCalPer.forEach(r=>{if(r.tipo)tD[r.tipo]=(tD[r.tipo]||0)+1;});
+  const tK=Object.keys(tD);
+  const SH={'Soldadura, amolado o llama expuesta':'Soldadura/llama','Ingreso de vehículo, grúa, retroexcavadora':'Vehículos/grúas','Abrocado, agujereado, pistola de calor':'Abrocado/pistola','Rotura de hormigón o excavación':'Hormigón/excav.','Desmalezado y jardinería':'Desmalezado'};
+  mkChart('c-prp-tipo',{type:'bar',data:{labels:tK.length?tK.map(t=>SH[t]||t):['Sin datos'],datasets:[{data:tK.length?tK.map(t=>tD[t]):[0],backgroundColor:P8,borderWidth:0,borderRadius:4}]},options:bOpts()});
+  const clasif=prpCalPer.filter(r=>r.area==='Clasificada').length,gral=prpCalPer.filter(r=>r.area==='General').length;
+  mkChart('c-prp-area',{type:'doughnut',data:{labels:['Clasificada','General'],datasets:[{data:[clasif||0,gral||0],backgroundColor:['rgba(225,29,72,.75)','rgba(14,165,233,.6)'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:'#4a5a72',font:{size:10},boxWidth:10}}}}});
+  mkChart('c-inf-acc',{type:'bar',data:{labels:msL,datasets:[{label:'Acc.',data:accD,backgroundColor:'rgba(220,38,38,.25)',borderColor:RED,borderWidth:1.5},{label:'Inc.',data:incD,backgroundColor:'rgba(217,119,6,.2)',borderColor:AMBER,borderWidth:1.5}]},options:bOptsL()});
+  mkChart('c-inf-if',{type:'line',data:{labels:ifLbls.length?ifLbls:['Sin datos'],datasets:[{data:ifData,borderColor:BLUE,tension:.3,pointRadius:4,borderWidth:2,fill:false}]},options:bOpts()});
+  renderSugPie();
+}
+
+// ── EXPORT / IMPORT ──
+function renderPDFSelector(){
+  const sel=$('pdf-mes-sel');
+  const noC=$('pdf-no-cerrados');
+  if(!sel)return;
+  const cerrados=[...DB.meses_cerrados].sort();
+  sel.innerHTML='<option value="">— Seleccioná un período cerrado —</option>'+
+    cerrados.map(k=>{const[a,m]=k.split('-');return`<option value="${k}">${MESES[+m]} ${a}</option>`;}).join('');
+  if(noC)noC.style.display=cerrados.length?'none':'block';
+  sel.style.display=cerrados.length?'':'none';
+}
+function printPDFMes(){
+  const sel=$('pdf-mes-sel');
+  if(!sel||!sel.value){alert('Seleccioná un período cerrado primero');return;}
+  const[anio,mes]=sel.value.split('-').map(Number);
+  printPDF(mes,anio);
+}
+function printPDF(mes,anio){
+  if(mes===undefined||anio===undefined){const p=getPeriod();mes=p.mes;anio=p.anio;}
+  const hoy=new Date();
+  const mNm=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const periodo=`${MESES[mes]} ${anio}`;
+  const fechaStr=`${hoy.getDate().toString().padStart(2,'0')} de ${mNm[hoy.getMonth()]} de ${hoy.getFullYear()}`;
+
+  // ── DATA ──
+  const da=DB.dias_acc||0,di=DB.dias_inc||0;
+  const hsP=DB.carga.reduce((s,r)=>s+(r.hs_p||0),0),hsC=DB.carga.reduce((s,r)=>s+(r.hs_c||0),0),ht=hsP+hsC;
+  const aG=DB.acc.filter(r=>ACC_GRAVES.includes(r.tipo)&&(r.clasif==='Accidente'||!r.clasif));
+  const dpT=DB.acc.reduce((s,r)=>s+(r.dp||0),0);
+  const IFv=calcIF(aG.length,ht).toFixed(2),IGv=calcIG(dpT,ht).toFixed(2);
+  const done=DB.modulos_completos[periodKey(mes,anio)]||[];
+
+  // Tipos accidente
+  const tGrave=DB.acc.filter(r=>r.tipo==='Grave').length;
+  const tGraveP=DB.acc.filter(r=>r.tipo==='Grave'&&r.pers==='Propio').length;
+  const tGraveC=DB.acc.filter(r=>r.tipo==='Grave'&&r.pers==='Contratista').length;
+  const tMod=DB.acc.filter(r=>r.tipo==='Moderado').length;
+  const tModP=DB.acc.filter(r=>r.tipo==='Moderado'&&r.pers==='Propio').length;
+  const tModC=DB.acc.filter(r=>r.tipo==='Moderado'&&r.pers==='Contratista').length;
+  const tLeve=DB.acc.filter(r=>r.tipo==='Leve').length;
+  const tLeveP=DB.acc.filter(r=>r.tipo==='Leve'&&r.pers==='Propio').length;
+  const tLeveC=DB.acc.filter(r=>r.tipo==='Leve'&&r.pers==='Contratista').length;
+  const tItin=DB.acc.filter(r=>r.clasif==='In itínere').length;
+
+  // Barras por mes
+  const accMP=MESES_S.map((_,i)=>DB.acc.filter(r=>r.mes===i&&r.anio===anio&&r.tipo!=='Leve'&&r.pers==='Propio').length);
+  const accMC=MESES_S.map((_,i)=>DB.acc.filter(r=>r.mes===i&&r.anio===anio&&r.tipo!=='Leve'&&r.pers==='Contratista').length);
+  const incMP=MESES_S.map((_,i)=>DB.acc.filter(r=>r.mes===i&&r.anio===anio&&r.tipo==='Leve'&&r.pers==='Propio').length);
+  const incMC=MESES_S.map((_,i)=>DB.acc.filter(r=>r.mes===i&&r.anio===anio&&r.tipo==='Leve'&&r.pers==='Contratista').length);
+  const mxA=Math.max(...accMP,...accMC,1),mxI=Math.max(...incMP,...incMC,1);
+
+  // IF/IG por periodo
+  const ifR=DB.carga.map(r=>{const h2=(r.hs_p||0)+(r.hs_c||0);const n2=DB.acc.filter(a=>(ACC_GRAVES.includes(a.tipo)&&(a.clasif==='Accidente'||!a.clasif))&&a.mes===r.mes&&a.anio===r.anio).length;const d2=DB.acc.filter(a=>a.mes===r.mes&&a.anio===r.anio).reduce((s,a)=>s+(a.dp||0),0);return{per:`${msN(r.mes)} ${r.anio}`,if2:calcIF(n2,h2).toFixed(2),ig2:calcIG(d2,h2).toFixed(2)};});
+
+  // Observaciones
+  const obsAll=DB.obs;
+  const segAll=obsAll.reduce((s,r)=>s+(r.seg||0),0),totObsAll=obsAll.reduce((s,r)=>s+(r.seg||0)+(r.inseg||0),0);
+  const pA=totObsAll>0?Math.round(segAll*100/totObsAll):null;
+  const obsP=DB.obs.filter(r=>r.tipo==='p'),obsC=DB.obs.filter(r=>r.tipo==='c');
+  const sP=obsP.reduce((s,r)=>s+(r.seg||0),0),tP=obsP.reduce((s,r)=>s+(r.seg||0)+(r.inseg||0),0);
+  const sC=obsC.reduce((s,r)=>s+(r.seg||0),0),tC=obsC.reduce((s,r)=>s+(r.seg||0)+(r.inseg||0),0);
+  const pP=tP>0?Math.round(sP*100/tP):null,pC=tC>0?Math.round(sC*100/tC):null;
+  const bSD=(obs,kFn)=>{const m={};obs.forEach(r=>{const k=kFn(r);if(!k)return;if(!m[k])m[k]={s:k,seg:0,tot:0};m[k].seg+=(r.seg||0);m[k].tot+=(r.seg||0)+(r.inseg||0);});return Object.values(m).filter(x=>x.tot>0).map(x=>({s:x.s,pct:Math.round(x.seg*100/x.tot)})).sort((a,b)=>b.pct-a.pct);};
+  const smP=bSD(obsP,r=>r.sector),smC=bSD(obsC,r=>r.empresa);
+  const usoC={};DB.conductas.forEach(c=>usoC[c]=0);DB.obs.forEach(r=>{r.conductas?.forEach(c=>{if(usoC[c]!==undefined)usoC[c]++;});});
+  const topC=DB.conductas.map(c=>({c,n:usoC[c]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,8);
+
+  // PRP
+  const nCal=DB.prp_cal.length,nFri=DB.prp_fri.reduce((s,r)=>s+(r.cant||1),0);
+  const nClasif=DB.prp_cal.filter(r=>r.area==='Clasificada').length,nGral=DB.prp_cal.filter(r=>r.area==='General').length;
+  const calMes=MESES_S.map((_,i)=>DB.prp_cal.filter(r=>{const d=new Date((r.fecha||'2000-01')+'T00:00:00');return d.getMonth()===i;}).length);
+  const friMes=MESES_S.map((_,i)=>DB.prp_fri.filter(r=>r.mes===i).reduce((s,r)=>s+(r.cant||1),0));
+  const mxPRP=Math.max(...calMes,...friMes,1);
+
+  // SOL
+  const solP=DB.sol.filter(r=>r.tipo==='p'),solC2=DB.sol.filter(r=>r.tipo==='c');
+  const trims=['T1','T2','T3','T4'];
+  const allSolSectsP=[...new Set(solP.map(r=>r.sector))].sort();
+  const allSolSectsC=[...new Set(solC2.map(r=>r.sector))].sort();
+
+  // Capacitación
+  const tCap=DB.cap.reduce((s,r)=>s+r.hs,0);
+  const siH=DB.cap.filter(r=>r.tipo==='Seguridad Industrial').reduce((s,r)=>s+r.hs,0);
+  const brH=DB.cap.filter(r=>r.tipo==='Brigada').reduce((s,r)=>s+r.hs,0);
+  const inH=DB.cap.filter(r=>r.tipo==='Inducción').reduce((s,r)=>s+r.hs,0);
+  const capD=MESES_S.map((_,i)=>DB.cap.filter(r=>r.fecha&&new Date(r.fecha+'T00:00:00').getMonth()===i).reduce((s,r)=>s+r.hs,0));
+  const capMax=Math.max(...capD,1);
+
+  // Energías
+  const enSects={},enMes=MESES_S.map((_,i)=>DB.en.filter(r=>r.fecha&&new Date(r.fecha+'T00:00:00').getMonth()===i).length);
+  DB.en.forEach(r=>{if(r.sector)enSects[r.sector]=(enSects[r.sector]||0)+1;});
+  const enSK=Object.keys(enSects).sort((a,b)=>enSects[b]-enSects[a]);
+  const enMax=Math.max(...Object.values(enSects),1);
+  const enMesMax=Math.max(...enMes,1);
+
+  // Sugerencias
+  const sCum=DB.sug.reduce((s,r)=>s+r.cum,0),sNoa=DB.sug.reduce((s,r)=>s+r.noa,0);
+  const sEst=DB.sug.reduce((s,r)=>s+r.est,0),sEje=DB.sug.reduce((s,r)=>s+r.eje,0),tSug=sCum+sNoa+sEst+sEje;
+
+  // ── DESIGN TOKENS ──
+  const HDR_BG='#0d1b2e';
+  const sc=p=>p>=80?'#16a34a':p>=60?'#d97706':'#dc2626';
+  const sbg=p=>p>=80?'#f0fdf4':p>=60?'#fffbeb':'#fef2f2';
+  const kc=v=>+v===0?'#16a34a':+v<2?'#d97706':'#dc2626';
+
+  // ── FONT & GLOBAL CSS ──
+  const css=`
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',system-ui,sans-serif;background:#e8edf5;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#1e293b}
+    .pg{width:297mm;min-height:210mm;background:#fff;margin:0 auto 8mm;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+    .pg:last-child{page-break-after:avoid}
+    .hdr{background:${HDR_BG};height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0}
+    .hdr-l{font-size:9px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.15em}
+    .hdr-r{display:flex;align-items:center;gap:7px}
+    .hdr-dot{width:6px;height:6px;border-radius:50%}
+    .hdr-title{font-size:11px;font-weight:600;color:#fff;text-transform:uppercase;letter-spacing:.08em}
+    .hdr-pg{font-size:9px;color:rgba(255,255,255,.3);margin-left:4px}
+    .kpi-strip{display:grid;border-bottom:1px solid #f1f5f9;flex-shrink:0}
+    .kpi-cell{padding:12px 20px}
+    .kpi-lbl{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+    .kpi-val{font-size:36px;font-weight:700;line-height:1;letter-spacing:-.02em}
+    .body{flex:1;padding:16px 20px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+    .sec-title{font-size:9px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+    .chart-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px}
+    .rank-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #f8fafc}
+    .rank-num{font-size:10px;color:#94a3b8;min-width:14px;text-align:right;flex-shrink:0}
+    .rank-circle{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid}
+    .rank-circle span{font-size:9px;font-weight:600}
+    .rank-name{font-size:11px;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+    .rank-bar-wrap{height:3px;background:#f1f5f9;border-radius:2px;overflow:hidden}
+    .ftr{background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:5px 20px;flex-shrink:0}
+    .ftr span{font-size:7px;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em}
+    .print-bar{position:fixed;bottom:0;left:0;right:0;background:#0d1b2e;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;z-index:9999;box-shadow:0 -4px 24px rgba(0,0,0,.25)}
+    .print-bar-msg{font-size:13px;color:rgba(255,255,255,.6)}
+    .print-bar-msg strong{color:#fff}
+    .print-btn{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',system-ui,sans-serif;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+    .print-btn:hover{background:#1d4ed8}
+    @page{size:A4 landscape;margin:0}
+    @media screen{.pg{box-shadow:0 4px 24px rgba(0,0,0,.12);margin:14px auto;margin-bottom:8mm}body{padding-bottom:70px}}
+    @media print{body{background:#fff;padding-bottom:0}.pg{margin:0;page-break-after:always}.print-bar{display:none}}
+  `;
+
+  // ── HELPERS ──
+  const HDR=(pg,tot,col,title)=>`<div class="hdr"><span class="hdr-l">PetroSafe · Seguridad Industrial · ${periodo}</span><div class="hdr-r"><div class="hdr-dot" style="background:${col}"></div><span class="hdr-title">${title}</span><span class="hdr-pg">${pg}/${tot}</span></div></div>`;
+
+  const FTR=`<div class="ftr"><span>PetroSafe Mendoza · Petrocuyo S.A. · Documento confidencial</span><span>${fechaStr}</span></div>`;
+
+  const KPI=(v,lbl,col,bg)=>`<div class="kpi-cell" style="background:${bg}"><div class="kpi-lbl" style="color:${col}">${lbl}</div><div class="kpi-val" style="color:${col}">${v}</div></div>`;
+
+  // SVG bar chart (simple, clean like the slides)
+  const mkBar=(dP,dC,cP,cC2,mx,H=52)=>{const bw=18,gap=3,gH=H-10,tW=12*(bw*2+gap*3);const bars=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'].map((m,i)=>{const vP=dP[i],vC=dC[i];const bP=mx>0?Math.round(vP/mx*gH):0,bC=mx>0?Math.round(vC/mx*gH):0;const x=i*(bw*2+gap*3);return`<g><rect x="${x}" y="${gH-bP}" width="${bw}" height="${Math.max(bP,vP>0?2:0)}" rx="2" fill="${cP}"/><rect x="${x+bw+gap}" y="${gH-bC}" width="${bw}" height="${Math.max(bC,vC>0?2:0)}" rx="2" fill="${cC2}"/><text x="${x+bw}" y="${gH+11}" text-anchor="middle" font-size="7" fill="#94a3b8">${m}</text>${vP>0?`<text x="${x+bw/2}" y="${gH-bP-2}" text-anchor="middle" font-size="6.5" fill="${cP}" font-weight="600">${vP}</text>`:''} ${vC>0?`<text x="${x+bw*1.5+gap}" y="${gH-bC-2}" text-anchor="middle" font-size="6.5" fill="${cC2}" font-weight="600">${vC}</text>`:''}</g>`;}).join('');return`<svg viewBox="0 0 ${tW} ${H+3}" style="width:100%;overflow:visible"><line x1="0" y1="${gH}" x2="${tW}" y2="${gH}" stroke="#e2e8f0" stroke-width="1"/>${bars}</svg>`;};
+
+  const mkBar1=(data,col,mx,H=52)=>{const bw=22,gap=5,gH=H-10,tW=12*(bw+gap);const bars=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'].map((m,i)=>{const v=data[i];const bh=mx>0?Math.round(v/mx*gH):0;const x=i*(bw+gap);return`<g><rect x="${x}" y="${gH-bh}" width="${bw}" height="${Math.max(bh,v>0?2:0)}" rx="2" fill="${col}"/><text x="${x+bw/2}" y="${gH+11}" text-anchor="middle" font-size="7" fill="#94a3b8">${m}</text>${v>0?`<text x="${x+bw/2}" y="${gH-bh-2}" text-anchor="middle" font-size="6.5" fill="${col}" font-weight="600">${v}</text>`:''}</g>`;}).join('');return`<svg viewBox="0 0 ${tW} ${H+3}" style="width:100%;overflow:visible"><line x1="0" y1="${gH}" x2="${tW}" y2="${gH}" stroke="#e2e8f0" stroke-width="1"/>${bars}</svg>`;};
+
+  // Donut
+  const mkDonut=(slices,total,r=42)=>{if(!total)return`<svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="13"/><text x="48" y="52" text-anchor="middle" font-size="10" fill="#94a3b8">Sin datos</text></svg>`;const circ=2*Math.PI*r;let off=-(circ/4);const paths=slices.map(([v,c])=>{if(!v)return'';const d=circ*(v/total);const s=`<circle cx="48" cy="48" r="${r}" fill="none" stroke="${c}" stroke-width="13" stroke-dasharray="${d} ${circ-d}" stroke-dashoffset="${off}"/>`;off-=d;return s;}).join('');return`<svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="13"/>${paths}</svg>`;};
+
+  // HBar
+  const HBar=(name,v,max,col)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="font-size:10px;color:#334155;min-width:130px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${name}</span><div style="flex:1;height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden"><div style="height:6px;border-radius:3px;background:${col};width:${max>0?Math.round(v/max*100):0}%"></div></div><span style="font-size:10px;font-weight:600;color:${col};min-width:16px;text-align:right">${v}</span></div>`;
+
+  // Rank row
+  const RANK=(name,pct,i)=>{const col=sc(pct),bg=sbg(pct),tc=pct>=80?'#166534':pct>=60?'#92400e':'#991b1b';return`<div class="rank-row"><span class="rank-num">${i+1}</span><div class="rank-circle" style="background:${bg};border-color:${col}"><span style="color:${tc};font-size:${pct===100?'8':'9'}px">${pct}%</span></div><div style="flex:1;min-width:0"><div class="rank-name">${name}</div><div class="rank-bar-wrap"><div style="height:3px;border-radius:2px;background:${col};width:${pct}%"></div></div></div></div>`;};
+
+  // Sol heatmap row
+  const SOLROW=(sector,trims_data)=>{const cells=trims_data.map(v=>{if(v===null)return`<td style="padding:5px 8px;text-align:center;color:#cbd5e1;font-size:9px">—</td>`;const col=sc(v),bg=sbg(v);return`<td style="padding:5px 8px;text-align:center;background:${bg}"><span style="font-size:10px;font-weight:600;color:${col}">${v}%</span></td>`;}).join('');const nums=trims_data.filter(v=>v!==null);const prom=nums.length?Math.round(nums.reduce((a,b)=>a+b,0)/nums.length):null;const promCell=prom===null?`<td style="padding:5px 8px;text-align:center;color:#cbd5e1">—</td>`:`<td style="padding:5px 8px;text-align:center;background:${sbg(prom)};border-left:1px solid #e2e8f0"><span style="font-size:10px;font-weight:700;color:${sc(prom)}">${prom}%</span></td>`;return`<tr style="border-bottom:1px solid #f8fafc"><td style="padding:5px 8px;font-size:10px;color:#334155">${sector}</td>${cells}${promCell}</tr>`;};
+
+  // ── PÁGINA 1: PORTADA ──
+  const p1=`<div class="pg" style="display:grid;grid-template-columns:48% 52%;min-height:210mm">
+  <div style="background:${HDR_BG};position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:36px 40px">
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.18" viewBox="0 0 420 297" preserveAspectRatio="xMidYMid slice">
+      <circle cx="340" cy="60" r="180" fill="none" stroke="#2d5a8e" stroke-width="40"/>
+      <circle cx="340" cy="60" r="120" fill="none" stroke="#2d5a8e" stroke-width="28"/>
+      <circle cx="340" cy="60" r="65" fill="none" stroke="#3b7abf" stroke-width="18"/>
+      <circle cx="30" cy="250" r="200" fill="none" stroke="#1a3a5c" stroke-width="36"/>
+    </svg>
+    <div style="position:relative;z-index:1">
+      <div style="font-size:9px;font-weight:600;color:#5b9bd5;letter-spacing:.28em;text-transform:uppercase;margin-bottom:12px">Seguridad Industrial</div>
+      <div style="font-size:72px;font-weight:800;color:#fff;line-height:.88;letter-spacing:-.02em;text-transform:uppercase">${MESES[mes]}</div>
+      <div style="font-size:48px;font-weight:300;color:rgba(255,255,255,.3);line-height:1.1;margin-bottom:16px">${anio}</div>
+      <div style="width:32px;height:2px;background:#5b9bd5;margin-bottom:14px"></div>
+      <div style="font-size:10px;color:rgba(255,255,255,.35);line-height:1.8">Petrocuyo S.A. · Mendoza<br>Reporte mensual de seguridad<br>${fechaStr}</div>
+    </div>
+    <div style="position:relative;z-index:1;font-size:7px;color:rgba(255,255,255,.15);letter-spacing:.14em;text-transform:uppercase">Documento confidencial</div>
+  </div>
+  <div style="background:#fff;display:flex;flex-direction:column;justify-content:center;padding:36px 48px">
+    <div style="font-size:8px;font-weight:600;color:#94a3b8;letter-spacing:.22em;text-transform:uppercase;margin-bottom:22px">Contenido del informe</div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      ${[['01','Accidentología','#dc2626','acc'],['02','Observaciones de seguridad','#16a34a','obs'],['03','Riesgos PRP','#d97706','prp'],['04','Auditorías SOL','#2563eb','sol'],['05','Capacitación','#7c3aed','cap'],['06','Energías peligrosas','#0891b2','en'],['07','Sugerencias de seguridad','#2563eb','sug']].map(([n,t,c,mod])=>{const ok=done.includes(mod);return`<div style="display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:6px;border:1px solid #f1f5f9;border-left:3px solid ${c}"><div style="font-size:9px;font-weight:700;color:${c};min-width:20px">${n}</div><div style="flex:1;font-size:11px;font-weight:500;color:#1e293b">${t}</div>${ok?`<span style="font-size:10px;color:#16a34a;font-weight:600">✓</span>`:`<span style="font-size:10px;color:#cbd5e1">—</span>`}</div>`;}).join('')}
+    </div>
+    <div style="margin-top:20px;padding-top:14px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;font-size:7px;color:#cbd5e1">
+      <span>PetroSafe · ${fechaStr}</span><span>1/8</span>
+    </div>
+  </div>
+</div>`;
+
+  // ── PÁGINA 2: ACCIDENTOLOGÍA ──
+  const p2=`<div class="pg">
+  ${HDR(2,8,'#dc2626','Accidentología')}
+  <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr)">
+    ${KPI(da,'Días sin accidentes','#dc2626',da>30?'#f0fdf4':'#fff5f5')}
+    ${KPI(tLeve,'Leves — acumulado','#16a34a','#f0fdf4')}
+    ${KPI(tMod,'Moderados','#d97706','#fffbeb')}
+    ${KPI(IFv,'IF','#2563eb',+IFv===0?'#f0fdf4':+IFv<2?'#fffbeb':'#fff5f5')}
+    ${KPI(IGv,'IG','#7c3aed','#f5f3ff')}
+  </div>
+  <div class="body">
+    <div>
+      <div class="sec-title">Tipos de accidente</div>
+      <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;border-radius:6px;overflow:hidden">
+        <thead><tr style="background:#f8fafc"><td style="padding:6px 10px;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;width:40%">Tipo</td><td style="padding:6px 10px;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;text-align:center">Propio</td><td style="padding:6px 10px;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;text-align:center;border-left:1px solid #e2e8f0">Contratista</td><td style="padding:6px 10px;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;text-align:center;border-left:1px solid #e2e8f0">Total</td></tr></thead>
+        <tbody>
+          <tr><td style="padding:0"><div style="background:#dc2626;padding:8px 10px;display:flex;align-items:center;gap:7px"><span style="font-size:13px">⚠</span><span style="font-size:11px;font-weight:700;color:#fff;letter-spacing:.04em">GRAVE</span></div></td><td style="padding:8px 10px;text-align:center;font-size:16px;font-weight:700;color:${tGraveP>0?'#dc2626':'#94a3b8'}">${tGraveP}</td><td style="padding:8px 10px;text-align:center;font-size:16px;font-weight:700;color:${tGraveC>0?'#dc2626':'#94a3b8'};border-left:1px solid #f1f5f9">${tGraveC}</td><td style="padding:8px 10px;text-align:center;font-size:18px;font-weight:800;color:${tGrave>0?'#dc2626':'#94a3b8'};border-left:1px solid #f1f5f9">${tGrave}</td></tr>
+          <tr><td style="padding:0"><div style="background:#d97706;padding:8px 10px;display:flex;align-items:center;gap:7px"><span style="font-size:13px">❗</span><span style="font-size:11px;font-weight:700;color:#fff;letter-spacing:.04em">MODERADO</span></div></td><td style="padding:8px 10px;text-align:center;font-size:16px;font-weight:700;color:${tModP>0?'#d97706':'#94a3b8'}">${tModP}</td><td style="padding:8px 10px;text-align:center;font-size:16px;font-weight:700;color:${tModC>0?'#d97706':'#94a3b8'};border-left:1px solid #f1f5f9">${tModC}</td><td style="padding:8px 10px;text-align:center;font-size:18px;font-weight:800;color:${tMod>0?'#d97706':'#94a3b8'};border-left:1px solid #f1f5f9">${tMod}</td></tr>
+          <tr><td style="padding:0"><div style="background:#16a34a;padding:8px 10px;display:flex;align-items:center;gap:7px"><span style="font-size:13px">ℹ</span><span style="font-size:11px;font-weight:700;color:#fff;letter-spacing:.04em">LEVE</span></div></td><td style="padding:8px 10px;text-align:center;font-size:16px;font-weight:700;color:${tLeveP>0?'#16a34a':'#94a3b8'}">${tLeveP}</td><td style="padding:8px 10px;text-align:center;font-size:16px;font-weight:700;color:${tLeveC>0?'#16a34a':'#94a3b8'};border-left:1px solid #f1f5f9">${tLeveC}</td><td style="padding:8px 10px;text-align:center;font-size:18px;font-weight:800;color:${tLeve>0?'#16a34a':'#94a3b8'};border-left:1px solid #f1f5f9">${tLeve}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1">
+      <div class="chart-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="sec-title" style="margin-bottom:0">Accidentes por mes — propio y contratista</div>
+          <div style="display:flex;gap:8px">${[['Propio','#ef4444'],['Contratista','#f97316']].map(([l,c])=>`<span style="display:flex;align-items:center;gap:3px;font-size:7px;color:#64748b"><span style="width:8px;height:8px;border-radius:1px;background:${c};display:inline-block"></span>${l}</span>`).join('')}</div>
+        </div>
+        ${mkBar(accMP,accMC,'#ef4444','#f97316',mxA,50)}
+      </div>
+      <div class="chart-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="sec-title" style="margin-bottom:0">Incidentes por mes — propio y contratista</div>
+          <div style="display:flex;gap:8px">${[['Propio','#f59e0b'],['Contratista','#0891b2']].map(([l,c])=>`<span style="display:flex;align-items:center;gap:3px;font-size:7px;color:#64748b"><span style="width:8px;height:8px;border-radius:1px;background:${c};display:inline-block"></span>${l}</span>`).join('')}</div>
+        </div>
+        ${mkBar(incMP,incMC,'#f59e0b','#0891b2',mxI,50)}
+      </div>
+    </div>
+  </div>
+  ${FTR}
+</div>`;
+
+  // ── PÁGINA 3: OBSERVACIONES ──
+  const condColors2=['#dc2626','#d97706','#f59e0b','#2563eb','#7c3aed','#0891b2','#16a34a','#64748b'];
+  const p3=`<div class="pg">
+  ${HDR(3,8,'#16a34a','Observaciones de seguridad')}
+  <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr)">
+    ${KPI(pA!==null?pA+'%':'—','% Seguras total',pA===null?'#64748b':sc(pA),pA===null?'#f8fafc':sbg(pA))}
+    ${KPI(pP!==null?pP+'%':'—','% Seguras propio',pP===null?'#64748b':sc(pP),pP===null?'#f8fafc':sbg(pP))}
+    ${KPI(pC!==null?pC+'%':'—','% Seguras contratistas',pC===null?'#64748b':sc(pC),pC===null?'#f8fafc':sbg(pC))}
+    ${KPI(DB.obs.length,'Observaciones totales','#2563eb','#eff6ff')}
+  </div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1">
+    <div>
+      <div class="sec-title">Conductas — detalle acumulado</div>
+      <table style="width:100%;border-collapse:collapse">
+        <thead><tr style="border-bottom:1.5px solid #e2e8f0"><td style="padding:5px 0;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em">Conducta</td><td style="padding:5px 0;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em;text-align:right">N°</td></tr></thead>
+        <tbody>${topC.length?topC.map((x,i)=>{const c=condColors2[i]||'#64748b';return`<tr style="border-bottom:1px solid #f8fafc"><td style="padding:7px 0;font-size:11px;color:#334155;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:2px;background:${c};flex-shrink:0;display:inline-block"></span>${x.c}</td><td style="padding:7px 0;text-align:right;font-size:16px;font-weight:700;color:${c}">${x.n}</td></tr>`;}).join(''):`<tr><td colspan="2" style="padding:12px 0;text-align:center;color:#94a3b8;font-size:10px">Sin datos</td></tr>`}</tbody>
+      </table>
+    </div>
+    <div style="display:grid;grid-template-rows:1fr 1fr;gap:10px">
+      <div>
+        <div class="sec-title">% observaciones seguras por sector — propio</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+          ${smP.slice(0,10).map((d,i)=>RANK(d.s,d.pct,i)).join('')}
+        </div>
+        ${smP.length?`<div style="display:flex;gap:12px;margin-top:6px;padding-top:6px;border-top:1px solid #f1f5f9"><span style="font-size:10px;font-weight:600;color:${sc(Math.round(smP.reduce((s,d)=>s+d.pct,0)/smP.length))}">${Math.round(smP.reduce((s,d)=>s+d.pct,0)/smP.length)}% promedio</span><span style="font-size:10px;color:#64748b">${smP.filter(d=>d.pct>=80).length} sobre meta</span></div>`:''}
+      </div>
+      <div>
+        <div class="sec-title">% observaciones seguras por empresa — contratistas</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+          ${smC.slice(0,10).map((d,i)=>RANK(d.s,d.pct,i)).join('')}
+        </div>
+        ${smC.length?`<div style="display:flex;gap:12px;margin-top:6px;padding-top:6px;border-top:1px solid #f1f5f9"><span style="font-size:10px;font-weight:600;color:${sc(Math.round(smC.reduce((s,d)=>s+d.pct,0)/smC.length))}">${Math.round(smC.reduce((s,d)=>s+d.pct,0)/smC.length)}% promedio</span><span style="font-size:10px;color:#64748b">${smC.filter(d=>d.pct>=80).length} sobre meta</span>${smC.filter(d=>d.pct<60).length?`<span style="font-size:10px;color:#dc2626">${smC.filter(d=>d.pct<60).length} crítico</span>`:''}</div>`:''}
+      </div>
+    </div>
+  </div>
+  ${FTR}
+</div>`;
+
+  // ── PÁGINA 4: PRP ──
+  const p4=`<div class="pg">
+  ${HDR(4,8,'#d97706','Riesgos PRP')}
+  <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr)">
+    ${KPI(nCal+nFri,'Total trabajos PRP','#2563eb','#eff6ff')}
+    ${KPI(nCal,'Trabajos en caliente','#d97706','#fffbeb')}
+    ${KPI(nClasif,'Área clasificada','#dc2626','#fff5f5')}
+    ${KPI(nFri,'Trabajos en frío','#0891b2','#ecfeff')}
+  </div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1.6fr;gap:14px;flex:1">
+    <div>
+      <div class="sec-title">Área clasificada vs general — acumulado</div>
+      <div style="display:flex;align-items:center;gap:16px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px">
+        ${mkDonut([[nClasif,'#ef4444'],[nGral,'#38bdf8']],nClasif+nGral)}
+        <div style="flex:1">
+          ${[['Área clasificada',nClasif,'#ef4444'],['Área general',nGral,'#38bdf8']].map(([l,v,c])=>{const p=(nClasif+nGral)>0?Math.round(v/(nClasif+nGral)*100):0;return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="width:10px;height:10px;border-radius:2px;background:${c};flex-shrink:0"></span><span style="font-size:10px;color:#334155;flex:1">${l}</span><span style="font-size:14px;font-weight:700;color:${c}">${v}</span><span style="font-size:9px;color:${c};min-width:28px">${p}%</span></div>`;}).join('')}
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title">Calientes por mes</div>
+      <div class="chart-box">
+        <div style="display:flex;gap:10px;margin-bottom:8px">${[['Caliente','#d97706'],['Frío','#38bdf8']].map(([l,c])=>`<span style="display:flex;align-items:center;gap:4px;font-size:7px;color:#64748b"><span style="width:8px;height:8px;border-radius:1px;background:${c};display:inline-block"></span>${l}</span>`).join('')}</div>
+        ${mkBar(calMes,friMes,'#d97706','#38bdf8',mxPRP,52)}
+      </div>
+    </div>
+  </div>
+  ${FTR}
+</div>`;
+
+  // ── PÁGINA 5: SOL ──
+  const solTableP=allSolSectsP.length?`<table style="width:100%;border-collapse:collapse;font-size:10px"><thead><tr style="background:#f8fafc"><th style="padding:5px 8px;text-align:left;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;border-bottom:1.5px solid #e2e8f0">Sector</th>${trims.map(t=>`<th style="padding:5px 8px;text-align:center;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;border-bottom:1.5px solid #e2e8f0">${t}</th>`).join('')}<th style="padding:5px 8px;text-align:center;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;border-bottom:1.5px solid #e2e8f0;border-left:1px solid #e2e8f0">Prom.</th></tr></thead><tbody>${allSolSectsP.map(s=>{const vals=trims.map(t=>{const recs=solP.filter(r=>r.sector===s&&r.trim===t);return recs.length?Math.round(recs.reduce((sm,r)=>sm+r.pct,0)/recs.length):null;});return SOLROW(s,vals);}).join('')}</tbody></table>`:`<div style="text-align:center;padding:20px;color:#94a3b8;font-size:10px">Sin datos</div>`;
+  const solTableC=allSolSectsC.length?`<table style="width:100%;border-collapse:collapse;font-size:10px"><thead><tr style="background:#f8fafc"><th style="padding:5px 8px;text-align:left;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;border-bottom:1.5px solid #e2e8f0">Sector</th>${trims.map(t=>`<th style="padding:5px 8px;text-align:center;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;border-bottom:1.5px solid #e2e8f0">${t}</th>`).join('')}<th style="padding:5px 8px;text-align:center;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;border-bottom:1.5px solid #e2e8f0;border-left:1px solid #e2e8f0">Prom.</th></tr></thead><tbody>${allSolSectsC.map(s=>{const vals=trims.map(t=>{const recs=solC2.filter(r=>r.sector===s&&r.trim===t);return recs.length?Math.round(recs.reduce((sm,r)=>sm+r.pct,0)/recs.length):null;});return SOLROW(s,vals);}).join('')}</tbody></table>`:`<div style="text-align:center;padding:20px;color:#94a3b8;font-size:10px">Sin datos</div>`;
+
+  const p5=`<div class="pg">
+  ${HDR(5,8,'#2563eb','Auditorías SOL')}
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;padding:14px 20px">
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div class="sec-title" style="margin-bottom:0">Propio × trimestres</div>
+        <span style="font-size:9px;font-weight:600;color:#2563eb;background:#eff6ff;padding:2px 8px;border-radius:20px">Propio</span>
+      </div>
+      <div style="border:1px solid #e2e8f0;border-radius:6px;overflow:hidden">${solTableP}</div>
+    </div>
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div class="sec-title" style="margin-bottom:0">Contratistas × trimestres</div>
+        <span style="font-size:9px;font-weight:600;color:#d97706;background:#fffbeb;padding:2px 8px;border-radius:20px">Contratista</span>
+      </div>
+      <div style="border:1px solid #e2e8f0;border-radius:6px;overflow:hidden">${solTableC}</div>
+    </div>
+  </div>
+  ${FTR}
+</div>`;
+
+  // ── PÁGINA 6: CAPACITACIÓN ──
+  const p6=`<div class="pg">
+  ${HDR(6,8,'#7c3aed','Capacitación')}
+  <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr)">
+    ${KPI(tCap+'hs','Horas totales','#7c3aed','#f5f3ff')}
+    ${KPI(siH+'hs','Seguridad Industrial','#16a34a','#f0fdf4')}
+    ${KPI(inH+'hs','Inducción','#0891b2','#ecfeff')}
+    ${KPI(brH+'hs','Brigada','#d97706','#fffbeb')}
+  </div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1">
+    <div>
+      <div class="sec-title">Horas por mes</div>
+      <div class="chart-box">${mkBar1(capD,'#7c3aed',capMax,56)}</div>
+    </div>
+    <div>
+      <div class="sec-title">Por sector</div>
+      <div style="overflow:hidden">${DB.cap.length?[...new Map(DB.cap.map(r=>[r.sector,r])).values()].slice(0,8).map((r,i)=>{const hs=DB.cap.filter(x=>x.sector===r.sector).reduce((s,x)=>s+x.hs,0);const maxH=Math.max(...[...new Set(DB.cap.map(x=>x.sector))].map(s=>DB.cap.filter(x=>x.sector===s).reduce((sm,x)=>sm+x.hs,0)),1);return HBar(r.sector,hs,maxH,['#7c3aed','#0891b2','#16a34a','#d97706','#dc2626','#2563eb'][i%6]);}).join(''):`<div style="font-size:10px;color:#94a3b8;padding:8px">Sin datos</div>`}
+      </div>
+    </div>
+    <div>
+      <div class="sec-title">Resumen acumulado</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+        ${[['Total hs',tCap+'hs','#7c3aed','#f5f3ff'],['Actividades',DB.cap.length,'#2563eb','#eff6ff'],['Participantes',DB.cap.reduce((s,r)=>s+r.part,0),'#16a34a','#f0fdf4'],['Sectores',[...new Set(DB.cap.map(r=>r.sector))].length,'#0891b2','#ecfeff']].map(([l,v,c,bg])=>`<div style="background:${bg};border-radius:6px;padding:10px;text-align:center"><div style="font-size:8px;font-weight:600;color:${c};text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">${l}</div><div style="font-size:22px;font-weight:700;color:${c}">${v}</div></div>`).join('')}
+      </div>
+      <div style="margin-top:10px"><div class="sec-title">Distribución por tipo</div>${[['Seg. Industrial',siH,tCap,'#16a34a'],['Inducción',inH,tCap,'#0891b2'],['Brigada',brH,tCap,'#d97706']].map(([l,v,tot,c])=>{const p=tot>0?Math.round(v/tot*100):0;return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9px;color:#334155;min-width:90px">${l}</span><div style="flex:1;height:5px;background:#f1f5f9;border-radius:2px;overflow:hidden"><div style="height:5px;border-radius:2px;background:${c};width:${p}%"></div></div><span style="font-size:9px;font-weight:600;color:${c};min-width:36px;text-align:right">${v}hs</span></div>`;}).join('')}</div>
+    </div>
+  </div>
+  ${FTR}
+</div>`;
+
+  // ── PÁGINA 7: ENERGÍAS ──
+  const p7=`<div class="pg">
+  ${HDR(7,8,'#0891b2','Energías peligrosas')}
+  <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr)">
+    ${KPI(DB.en.length,'Total trabajos','#0891b2','#ecfeff')}
+    ${KPI(Object.keys(enSects).length,'Sectores distintos','#2563eb','#eff6ff')}
+    ${KPI(enSK[0]||'—','Sector más frecuente','#d97706','#fffbeb')}
+  </div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1">
+    <div>
+      <div class="sec-title">Por sector ejecutante</div>
+      ${enSK.length?enSK.map((k,i)=>HBar(k,enSects[k],enMax,['#dc2626','#2563eb','#7c3aed','#16a34a','#d97706','#0891b2'][i%6])).join(''):`<div style="font-size:10px;color:#94a3b8;padding:8px 0">Sin datos</div>`}
+    </div>
+    <div>
+      <div class="sec-title">Por mes</div>
+      <div class="chart-box">${mkBar1(enMes,'#0891b2',enMesMax,60)}</div>
+    </div>
+  </div>
+  ${FTR}
+</div>`;
+
+  // ── PÁGINA 8: SUGERENCIAS ──
+  const p8=`<div class="pg">
+  ${HDR(8,8,'#2563eb','Sugerencias de seguridad')}
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;flex:1">
+    <div>
+      <div class="sec-title">Distribución</div>
+      <div style="display:flex;gap:20px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:16px">
+        ${mkDonut([[sCum,'#2563eb'],[sNoa,'#64748b'],[sEst,'#d97706'],[sEje,'#0891b2']],tSug,40)}
+        <div style="flex:1">
+          <div style="font-size:8px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Acumulado total</div>
+          ${[['Cumplidas',sCum,'#2563eb'],['No aplicables',sNoa,'#64748b'],['En estudio',sEst,'#d97706'],['En ejecución',sEje,'#0891b2']].map(([l,v,c])=>{const p=tSug>0?Math.round(v/tSug*100):0;return`<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><span style="width:8px;height:8px;border-radius:2px;background:${c};flex-shrink:0;margin-top:2px"></span><div style="flex:1"><div style="font-size:10px;color:#334155">${l}</div></div><div style="font-size:20px;font-weight:700;color:${c};line-height:1">${v}</div><div style="font-size:9px;color:${c};min-width:28px">${p}%</div></div>`;}).join('')}
+          ${tSug?`<div style="border-top:1px solid #e2e8f0;padding-top:8px;font-size:10px;color:#64748b">Total: <strong style="color:#1e293b">${tSug}</strong></div>`:''}
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-title">Histórico por año</div>
+      ${DB.sug.length?`<table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;border-radius:6px;overflow:hidden"><thead><tr style="background:#f8fafc"><th style="padding:6px 8px;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;text-align:left;border-bottom:1.5px solid #e2e8f0">Año</th><th style="padding:6px 8px;font-size:8px;font-weight:700;color:#2563eb;text-transform:uppercase;text-align:center;border-bottom:1.5px solid #e2e8f0">Cum.</th><th style="padding:6px 8px;font-size:8px;font-weight:700;color:#64748b;text-transform:uppercase;text-align:center;border-bottom:1.5px solid #e2e8f0">No apl.</th><th style="padding:6px 8px;font-size:8px;font-weight:700;color:#d97706;text-transform:uppercase;text-align:center;border-bottom:1.5px solid #e2e8f0">Estudio</th><th style="padding:6px 8px;font-size:8px;font-weight:700;color:#0891b2;text-transform:uppercase;text-align:center;border-bottom:1.5px solid #e2e8f0">Ejec.</th><th style="padding:6px 8px;font-size:8px;font-weight:700;color:#1e293b;text-transform:uppercase;text-align:right;border-bottom:1.5px solid #e2e8f0">Total</th></tr></thead><tbody>${DB.sug.map(r=>{const tot2=r.cum+r.noa+r.est+r.eje;return`<tr style="border-bottom:1px solid #f8fafc"><td style="padding:6px 8px;font-size:10px;font-weight:600;color:#1e293b">${r.anio}</td><td style="padding:6px 8px;text-align:center;font-size:12px;font-weight:700;color:#2563eb">${r.cum}</td><td style="padding:6px 8px;text-align:center;font-size:11px;color:#64748b">${r.noa}</td><td style="padding:6px 8px;text-align:center;font-size:11px;color:#d97706">${r.est}</td><td style="padding:6px 8px;text-align:center;font-size:11px;color:#0891b2">${r.eje}</td><td style="padding:6px 8px;text-align:right;font-size:12px;font-weight:700;color:#1e293b">${tot2}</td></tr>`;}).join('')}</tbody></table>`:`<div style="text-align:center;padding:20px;color:#94a3b8;font-size:10px">Sin datos</div>`}
+    </div>
+  </div>
+  ${FTR}
+</div>`;
+
+  const h2=`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>PetroSafe — ${periodo}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>${p1}${p2}${p3}${p4}${p5}${p6}${p7}${p8}<div class="print-bar"><div class="print-bar-msg">Informe <strong>PetroSafe · ${periodo}</strong> — Para guardar como PDF usá el botón o Ctrl+P</div><button class="print-btn" onclick="window.print()">🖨 Imprimir / Guardar PDF</button></div></body></html>`;
+
+  const blob=new Blob([h2],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`PetroSafe_${MESES[mes]}_${anio}.html`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast('Informe descargado — abrilo y usá Ctrl+P para imprimir');
+}
+
+function doExportJSON(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`PetroSafe_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();URL.revokeObjectURL(a.href);toast('Backup descargado');
+}
+function doImportJSON(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(typeof d==='object'&&(d.acc!==undefined||d.carga!==undefined)){
+        DB=Object.assign({carga:[],acc:[],sol:[],en:[],cap:[],obs:[],sug:[],prp_cal:[],prp_fri:[],hist:[],conductas:[],meses_cerrados:[],modulos_completos:{},dias_acc:0,dias_inc:0},d);
+        if(!DB.conductas?.length)DB.conductas=[...CONDUCTAS_DEFAULT];
+        if(!DB.meses_cerrados)DB.meses_cerrados=[];
+        if(!DB.prp_cal)DB.prp_cal=[];if(!DB.prp_fri)DB.prp_fri=[];
+        if(!DB.modulos_completos)DB.modulos_completos={};
+        persist();renderAll();toast('Datos importados ✓');
+        const b=$('import-banner');if(b)b.remove();
+      }else alert('Archivo no válido');
+    }catch(err){alert('Error: '+err.message);}
+    ev.target.value='';
+  };reader.readAsText(file);
+}
+function doExportExcel(){
+  const wb=XLSX.utils.book_new();
+  const sh=(name,headers,rows)=>{const ws=XLSX.utils.aoa_to_sheet([headers,...rows]);ws['!cols']=headers.map(h=>({wch:Math.max(h.length+2,14)}));XLSX.utils.book_append_sheet(wb,ws,name);};
+  sh('Horas',['Año','Mes','Hs Propio','Hs Contratista','Total'],DB.carga.map(r=>[r.anio,msN(r.mes),r.hs_p||0,r.hs_c||0,(r.hs_p||0)+(r.hs_c||0)]));
+  sh('Accidentología',['Fecha','Tipo','Personal','Días Perd','Área','Desc'],DB.acc.map(r=>[r.fecha||'',r.tipo,r.pers,r.dp||0,r.area||'',r.desc||'']));
+  sh('Histórico',['Año','Accidentes','Incidentes','In Itínere'],DB.hist.map(r=>[r.anio,r.acc,r.inc,r.itin]));
+  sh('SOL',['Año','Trim','Personal','Sector','%'],DB.sol.map(r=>[r.anio,r.trim,r.tipo==='p'?'Propio':'Contratista',r.sector||'',r.pct]));
+  sh('Energías',['Fecha','Área','Sector','Descripción'],DB.en.map(r=>[r.fecha||'',r.area||'',r.sector||'',r.desc||'']));
+  sh('Capacitación',['Fecha','Tipo','Sector','Tema','Horas','Part.'],DB.cap.map(r=>[r.fecha||'',r.tipo,r.sector||'',r.tema||'',r.hs,r.part]));
+  sh('Observaciones',['Año','Mes','Tipo','Sector/Empresa','Observador','Tarea','Seg.','Inseg.','%','Conductas'],DB.obs.map(r=>{const tot=(r.seg||0)+(r.inseg||0);return[r.anio,msN(r.mes),r.tipo==='c'?'Contratista':'Propio',r.sector||r.empresa||'',r.observador||'',r.tarea||'',r.seg||0,r.inseg||0,tot>0?Math.round((r.seg||0)*100/tot)+'%':'',r.conductas?.join(', ')||''];}));
+  sh('Sugerencias',['Año','Cumplidas','No Apl','En Estudio','En Ejec','Total'],DB.sug.map(r=>[r.anio,r.cum,r.noa,r.est,r.eje,r.cum+r.noa+r.est+r.eje]));
+  sh('PRP Caliente',['Año','Mes','Fecha','Tipo','Área','Sector'],DB.prp_cal.map(r=>[r.anio,msN(r.mes),r.fecha||'',r.tipo||'',r.area||'',r.sector||'']));
+  sh('PRP Frío',['Año','Mes','Cantidad'],DB.prp_fri.map(r=>[r.anio,msN(r.mes),r.cant||1]));
+  XLSX.writeFile(wb,`PetroSafe_${new Date().toISOString().slice(0,10)}.xlsx`);
+  toast('Excel descargado — 10 hojas');
+}
+
+// ── BANNER IMPORTAR ──
+(function(){
+  if(!(DB.carga.length||DB.acc.length||DB.obs.length))return;
+  const b=document.createElement('div');b.id='import-banner';
+  b.style.cssText='position:fixed;top:56px;left:220px;right:0;z-index:19;background:#1a5fc8;color:#fff;padding:.625rem 1.25rem;box-shadow:0 2px 8px rgba(0,0,0,.12);display:flex;align-items:center;gap:.875rem;flex-wrap:wrap';
+  b.innerHTML='<div style="font-size:18px">📂</div><div style="flex:1"><div style="font-weight:500;font-size:12.5px">¿Ya importaste el backup compartido?</div><div style="font-size:11px;opacity:.8">Si tu compañero cargó datos, importá el último JSON antes de empezar.</div></div><div style="display:flex;gap:.375rem"><label style="padding:5px 13px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:7px;font-size:12px;font-weight:500;cursor:pointer">Importar<input type="file" accept=".json" onchange="doImportJSON(event)" style="display:none"></label><button onclick="document.getElementById(\'import-banner\').remove()" style="padding:5px 13px;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:7px;font-size:12px;color:rgba(255,255,255,.9);cursor:pointer">Ya importé ✓</button></div>';
+  document.body.appendChild(b);
+})();
+
+// ── BACKUP AL CERRAR ──
+window.addEventListener('beforeunload',e=>{
+  if(!(DB.carga.length||DB.acc.length))return;
+  e.preventDefault();e.returnValue='';
+});
+
+// ── RENDER ALL ──
+function mkTiposHTML(clasifFilter){
+  const TIPOS=[{t:'Grave',bg:'#dc2626',icon:'⚠',label:'GRAVE'},{t:'Moderado',bg:'#d97706',icon:'❗',label:'MODERADO'},{t:'Leve',bg:'#16a34a',icon:'ℹ',label:'LEVE'}];
+  return`<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:0;border-radius:8px;overflow:hidden;border:1px solid var(--brd)"><div style="background:var(--sur2);padding:6px 10px;font-size:9px;font-weight:700;color:var(--tx3);text-transform:uppercase;border-bottom:1px solid var(--brd)">Tipo</div><div style="background:var(--sur2);padding:6px 10px;font-size:9px;font-weight:700;color:var(--tx3);text-transform:uppercase;border-bottom:1px solid var(--brd);text-align:center">Propio</div><div style="background:var(--sur2);padding:6px 10px;font-size:9px;font-weight:700;color:var(--tx3);text-transform:uppercase;border-bottom:1px solid var(--brd);text-align:center">Contratista</div><div style="background:var(--sur2);padding:6px 10px;font-size:9px;font-weight:700;color:var(--tx3);text-transform:uppercase;border-bottom:1px solid var(--brd);text-align:center">Total</div>${TIPOS.map((tp,i)=>{const base=DB.acc.filter(r=>clasifFilter==='Incidente'?r.clasif==='Incidente':r.clasif==='Accidente'||!r.clasif||r.clasif==='In itínere');const nP=base.filter(r=>r.tipo===tp.t&&r.pers==='Propio').length;const nC=base.filter(r=>r.tipo===tp.t&&r.pers==='Contratista').length;const n=nP+nC;const brd=i<TIPOS.length-1?'border-bottom:1px solid rgba(255,255,255,.15)':'';const brdL=i<TIPOS.length-1?'border-bottom:1px solid var(--brd)':'';return`<div style="background:${tp.bg};padding:8px 10px;display:flex;align-items:center;gap:8px;${brd}"><div style="font-size:13px">${tp.icon}</div><div style="font-size:11px;font-weight:700;color:white">${tp.label}</div></div><div style="background:${n>0?tp.bg+'18':'var(--sur2)'};padding:8px 10px;text-align:center;${brdL};border-left:1px solid var(--brd)"><div style="font-size:${nP>0?'20':'14'}px;font-weight:900;color:${nP>0?tp.bg:'var(--tx3)'}">${nP}</div></div><div style="background:${n>0?tp.bg+'18':'var(--sur2)'};padding:8px 10px;text-align:center;${brdL};border-left:1px solid var(--brd)"><div style="font-size:${nC>0?'20':'14'}px;font-weight:900;color:${nC>0?tp.bg:'var(--tx3)'}">${nC}</div></div><div style="background:${n>0?tp.bg+'28':'var(--sur2)'};padding:8px 10px;text-align:center;${brdL};border-left:1px solid var(--brd)"><div style="font-size:${n>0?'20':'14'}px;font-weight:900;color:${n>0?tp.bg:'var(--tx3)'}">${n}</div></div>`;}).join('')}</div>`;
+}
+function renderTiposGrid(){
+  const hAcc=mkTiposHTML(null);
+  const hInc=mkTiposHTML('Incidente');
+  ['tipos-acc-grid','tipos-acc-grid-res'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=hAcc;});
+  ['tipos-inc-grid','tipos-inc-grid-res'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=hInc;});
+}
+
+function renderHeatmapSOL(){
+  const colFor=v=>v>=80?'#15803d':v>=60?'#b45309':'#c8152a';
+  const bgFor=v=>v>=80?'rgba(21,128,61,.1)':v>=60?'rgba(180,83,9,.1)':'rgba(200,21,42,.1)';
+  const trims=['T1','T2','T3','T4'];
+  function mkTable(tipo,containerId){
+    const el=document.getElementById(containerId);if(!el)return;
+    const allSects=[...new Set(DB.sol.filter(r=>r.tipo===tipo).map(r=>r.sector))].sort();
+    if(!allSects.length){el.innerHTML='<div style="color:var(--tx3);font-size:12px;padding:.5rem">Sin datos</div>';return;}
+    let h=`<div style="overflow-x:auto"><table style="font-size:11px;width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:6px 9px;font-size:9px;color:var(--tx3);border-bottom:2px solid var(--brd);min-width:110px">Sector</th>${trims.map(t=>`<th style="text-align:center;padding:6px 9px;font-size:9px;color:var(--tx3);border-bottom:2px solid var(--brd)">${t}</th>`).join('')}<th style="text-align:center;padding:6px 9px;font-size:9px;color:var(--tx3);border-bottom:2px solid var(--brd)">Prom.</th></tr></thead><tbody>`;
+    allSects.forEach(s=>{
+      const vals=trims.map(t=>{const recs=DB.sol.filter(r=>r.tipo===tipo&&r.sector===s&&r.trim===t);return recs.length?Math.round(recs.reduce((sum,r)=>sum+r.pct,0)/recs.length):null;});
+      const nums=vals.filter(v=>v!==null);
+      const prom=nums.length?Math.round(nums.reduce((a,b)=>a+b,0)/nums.length):null;
+      h+=`<tr><td style="padding:6px 9px;font-weight:500;color:var(--tx);border-bottom:1px solid var(--brd)">${s}</td>`;
+      vals.forEach(v=>{h+=v===null?`<td style="padding:6px 9px;text-align:center;color:var(--tx3);border-bottom:1px solid var(--brd)">—</td>`:`<td style="padding:6px 9px;text-align:center;background:${bgFor(v)};border-bottom:1px solid var(--brd);border-left:1px solid var(--brd)"><span style="font-size:12px;font-weight:600;color:${colFor(v)}">${v}%</span></td>`;});
+      h+=prom===null?`<td style="padding:6px 9px;text-align:center;color:var(--tx3);border-left:1px solid var(--brd2)">—</td>`:`<td style="padding:6px 9px;text-align:center;background:${bgFor(prom)};border-left:2px solid var(--brd2)"><span style="font-size:12px;font-weight:700;color:${colFor(prom)}">${prom}%</span></td>`;
+      h+=`</tr>`;
+    });
+    el.innerHTML=h+`</tbody></table></div>`;
+  }
+  mkTable('p','heatmap-sol-p');
+  mkTable('c','heatmap-sol-c');
+}
+
+function renderAll(){renderTiposGrid();renderHeatmapSOL();renderPDFSelector();recalcDias();
+  renderTables();
+  renderKPIs();
+  renderCharts();
+  updateLocks();
+  renderProgress();
+}
+
+renderAll();
+</script>
+</body>
+</html>
